@@ -1,0 +1,4782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TK Boys Weekend — November 7-9 | 31 Destination Cities</title>
+<style>
+  :root {
+    --bg: #0f0f1e;
+    --bg-card: #1a1a2e;
+    --bg-card-hover: #222240;
+    --accent-flights: #e94560;
+    --accent-airbnb: #00d4aa;
+    --accent-activities: #f9a826;
+    --accent-itinerary: #5b8def;
+    --text-primary: #eee;
+    --text-secondary: #a0a0b8;
+    --text-muted: #6c6c80;
+    --border: #2a2a40;
+    --radius: 12px;
+    --friday-color: #e94560;
+    --saturday-color: #f9a826;
+    --sunday-color: #5b8def;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .header {
+    background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 50%, #16213e 100%);
+    padding: 48px 24px 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-flights), var(--accent-airbnb), var(--accent-activities), var(--accent-itinerary));
+  }
+  .header h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(90deg, #e94560, #f9a826, #00d4aa, #5b8def);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .header .subtitle {
+    font-size: clamp(0.9rem, 2.5vw, 1.15rem);
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+  .header .subtitle span { color: var(--accent-airbnb); font-weight: 600; }
+  .tab-bar-container {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 15, 30, 0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+  }
+  .tab-bar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 0 16px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  .tab-bar::-webkit-scrollbar { height: 6px; }
+  .tab-bar::-webkit-scrollbar-track { background: transparent; }
+  .tab-bar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  .tab {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .tab:hover {
+    background: var(--bg-card-hover);
+    color: var(--text-primary);
+    border-color: var(--accent-flights);
+  }
+  .tab.active {
+    background: linear-gradient(135deg, var(--accent-flights), #c81d4e);
+    color: #fff;
+    border-color: var(--accent-flights);
+    box-shadow: 0 2px 12px rgba(233, 69, 96, 0.3);
+  }
+  .content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+  .city-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .city-header h2 {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 700;
+  }
+  .city-header .airport-badge {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 4px 14px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: var(--accent-flights);
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .section { margin-bottom: 36px; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-title .icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .section-title.flights .icon { background: rgba(233,69,96,0.15); }
+  .section-title.airbnb .icon { background: rgba(0,212,170,0.15); }
+  .section-title.activities .icon { background: rgba(249,168,38,0.15); }
+  .section-title.itinerary .icon { background: rgba(91,141,239,0.15); }
+  .section-title.flights { color: var(--accent-flights); }
+  .section-title.airbnb { color: var(--accent-airbnb); }
+  .section-title.activities { color: var(--accent-activities); }
+  .section-title.itinerary { color: var(--accent-itinerary); }
+  .flight-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .flight-table th {
+    background: rgba(233, 69, 96, 0.1);
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent-flights);
+    font-weight: 700;
+  }
+  .flight-table td {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.95rem;
+  }
+  .flight-table tr:hover td { background: var(--bg-card-hover); }
+  .flight-route { font-weight: 700; color: var(--text-primary); font-size: 1rem; }
+  .flight-price-low { color: var(--accent-airbnb); font-weight: 700; font-size: 1.1rem; }
+  .flight-price-high { color: var(--accent-flights); font-weight: 600; }
+  .flight-range-bar {
+    display: inline-block;
+    width: 80px; height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    margin-left: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  .flight-range-bar::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 60%;
+    background: linear-gradient(90deg, var(--accent-airbnb), var(--accent-flights));
+    border-radius: 3px;
+  }
+  .airbnb-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-airbnb);
+    border-radius: var(--radius);
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .airbnb-range { font-size: 2rem; font-weight: 800; color: var(--accent-airbnb); }
+  .airbnb-label { color: var(--text-secondary); font-size: 0.9rem; }
+  .airbnb-per-night {
+    background: rgba(0,212,170,0.1);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: var(--accent-airbnb);
+    font-weight: 600;
+  }
+  .activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .activity-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .activity-card:hover {
+    border-color: var(--accent-activities);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(249, 168, 38, 0.1);
+  }
+  .activity-number {
+    display: inline-block;
+    width: 26px; height: 26px;
+    background: rgba(249,168,38,0.15);
+    color: var(--accent-activities);
+    border-radius: 50%;
+    text-align: center;
+    line-height: 26px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .activity-card h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; color: var(--text-primary); }
+  .activity-card p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 12px; flex-grow: 1; }
+  .activity-card a {
+    color: var(--accent-activities);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    word-break: break-all;
+    transition: color 0.2s;
+  }
+  .activity-card a:hover { color: #fff; text-decoration: underline; }
+  .itinerary-days {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .day-column {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    position: relative;
+  }
+  .day-column::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 4px;
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+  .day-column.friday::before { background: var(--friday-color); }
+  .day-column.saturday::before { background: var(--saturday-color); }
+  .day-column.sunday::before { background: var(--sunday-color); }
+  .day-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .day-title .day-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .day-column.friday .day-dot { background: var(--friday-color); }
+  .day-column.saturday .day-dot { background: var(--saturday-color); }
+  .day-column.sunday .day-dot { background: var(--sunday-color); }
+  .timeline-item {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 14px;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 6px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    border: 2px solid var(--text-muted);
+  }
+  .timeline-item::after {
+    content: '';
+    position: absolute;
+    left: 4px; top: 16px; bottom: -14px;
+    width: 1px;
+    background: var(--border);
+  }
+  .timeline-item:last-child::after { display: none; }
+  .timeline-time {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-itinerary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+  .timeline-activity { font-size: 0.9rem; color: var(--text-secondary); }
+  .footer {
+    text-align: center;
+    padding: 32px 20px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+  @media (max-width: 600px) {
+    .activities-grid { grid-template-columns: 1fr; }
+    .airbnb-range { font-size: 1.5rem; }
+    .flight-table th, .flight-table td { padding: 10px 10px; font-size: 0.85rem; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .city-content { animation: fadeIn 0.3s ease-out; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>TK Boys Weekend</h1>
+  <p class="subtitle">November 7–9 <span>|</span> 4 Guys <span>|</span> 31 Destination Cities</p>
+</div>
+<div class="tab-bar-container">
+  <div class="tab-bar" id="tabBar"></div>
+</div>
+<div class="content">
+  <div id="cityContent"></div>
+</div>
+<div class="footer">
+  <p>Data from research conducted July 2026 · TK Boys Weekend Trip Planner</p>
+</div>
+<script>
+const CITIES = [
+  {
+    "city": "Atlanta",
+    "airport": "ATL",
+    "flights": {
+      "BOS": [
+        174,
+        475
+      ],
+      "CLE": [
+        56,
+        319
+      ],
+      "CLT": [
+        97,
+        200
+      ]
+    },
+    "airbnb": [
+      300,
+      800
+    ],
+    "activities": [
+      {
+        "name": "Kevin Rathbun Steak",
+        "desc": "Atlanta's #1 steakhouse, Inman Park, dry-aged ribeyes",
+        "url": "https://www.kevinrathbunsteak.com"
+      },
+      {
+        "name": "Red Phone Booth",
+        "desc": "Hidden cigar lounge speakeasy, phone booth entry, dress code",
+        "url": "https://www.redphonebooth.com"
+      },
+      {
+        "name": "SweetWater Brewing Company",
+        "desc": "Iconic brewery, 20+ taps, tours $15-20",
+        "url": "https://www.sweetwaterbrew.com"
+      },
+      {
+        "name": "Ponce City Market & BeltLine",
+        "desc": "Food hall, rooftop mini-golf, BeltLine trail",
+        "url": "https://www.poncecitymarket.com"
+      },
+      {
+        "name": "Bobby Jones Golf Course",
+        "desc": "Public course, $50-75 greens fees",
+        "url": "https://www.bobbyjonesgolfcourse.com"
+      },
+      {
+        "name": "Georgia Aquarium",
+        "desc": "Largest in Western Hemisphere, whale sharks, $35-50",
+        "url": "https://www.georgiaaquarium.org"
+      },
+      {
+        "name": "Bones Steakhouse",
+        "desc": "Buckhead institution since 1979, cigar-friendly patio",
+        "url": "https://www.bonesrestaurant.com"
+      },
+      {
+        "name": "The Clermont Lounge",
+        "desc": "Atlanta's most infamous dive bar",
+        "url": "https://www.clermontlounge.net"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Afternoon",
+          "activity": "Arrive ATL, MARTA/rideshare to Airbnb"
+        },
+        {
+          "time": "4PM",
+          "activity": "Ponce City Market & BeltLine - food hall, drinks, rooftop"
+        },
+        {
+          "time": "7:30PM",
+          "activity": "Dinner at Kevin Rathbun Steak"
+        },
+        {
+          "time": "10PM",
+          "activity": "Red Phone Booth cigar lounge"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "8AM",
+          "activity": "Golf at Bobby Jones Golf Course"
+        },
+        {
+          "time": "11:30AM",
+          "activity": "Brunch/lunch near Buckhead"
+        },
+        {
+          "time": "1:30PM",
+          "activity": "Georgia Aquarium"
+        },
+        {
+          "time": "4:30PM",
+          "activity": "SweetWater Brewing"
+        },
+        {
+          "time": "7:30PM",
+          "activity": "Dinner at Bones Steakhouse"
+        },
+        {
+          "time": "10:30PM",
+          "activity": "Buckhead nightlife or Clermont Lounge"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "10AM",
+          "activity": "Recovery brunch"
+        },
+        {
+          "time": "12PM",
+          "activity": "Krog Street Market - final beers, tacos, BeltLine walk"
+        },
+        {
+          "time": "2PM",
+          "activity": "Depart for ATL"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Baltimore",
+    "airport": "BWI",
+    "flights": {
+      "BOS": [
+        143,
+        570
+      ],
+      "CLE": [
+        109,
+        300
+      ],
+      "CLT": [
+        92,
+        250
+      ]
+    },
+    "airbnb": [
+      400,
+      1600
+    ],
+    "activities": [
+      {
+        "name": "The Prime Rib",
+        "desc": "Classic Baltimore steakhouse, Mount Vernon, piano bar, bone marrow steak sauce",
+        "url": "https://wanderlog.com/list/geoCategory/1503511/best-steaks-in-baltimore"
+      },
+      {
+        "name": "The Capital Grille",
+        "desc": "Upscale steakhouse chain, dry-aged steaks",
+        "url": "https://wanderlog.com/list/geoCategory/1503511/best-steaks-in-baltimore"
+      },
+      {
+        "name": "The Elk Room",
+        "desc": "Speakeasy with cigar bar, private poker room, live music",
+        "url": "https://www.holidify.com/pages/nightlife-in-baltimore-5598.html"
+      },
+      {
+        "name": "The Garden Rooftop",
+        "desc": "Two-level venue, cigars, hookah, music upstairs",
+        "url": "https://baltimore.org/guides/guide-to-baltimore-nightlife/"
+      },
+      {
+        "name": "Old Line Spirits",
+        "desc": "Distillery tours, American Single Malt Whiskeys, Caribbean Rums",
+        "url": "https://baltimore.org/guides/guide-to-baltimore-nightlife/"
+      },
+      {
+        "name": "Brewer's Art",
+        "desc": "Baltimore institution, house-brewed beer 20+ years, Mount Vernon townhouse",
+        "url": "https://www.holidify.com/pages/nightlife-in-baltimore-5598.html"
+      },
+      {
+        "name": "Horseshoe Casino Baltimore",
+        "desc": "Next to M&T Bank Stadium, slots, poker, sports betting",
+        "url": "https://baltimore.org/guides/guide-to-baltimore-nightlife/"
+      },
+      {
+        "name": "Topgolf Baltimore",
+        "desc": "Climate-controlled bays, food, drinks",
+        "url": "https://baltimore.org/what-to-do/where-to-play-golf-in-baltimore/"
+      },
+      {
+        "name": "M&T Bank Stadium / Baltimore Ravens",
+        "desc": "NFL, check Nov home games",
+        "url": "https://www.baltimoreravens.com/"
+      },
+      {
+        "name": "Pine Ridge Golf Course",
+        "desc": "Public 18-hole, PGA/LPGA host, Loch Raven Reservoir views",
+        "url": "https://baltimore.org/what-to-do/where-to-play-golf-in-baltimore/"
+      },
+      {
+        "name": "Abbey Burger Bistro",
+        "desc": "Fell's Point, wall-to-wall NFL screens, build-your-own burger",
+        "url": "https://baltimore.org/what-to-do/where-to-eat/baltimore-bars-by-going-out-vibe/"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "12PM",
+          "activity": "Flights arrive BWI, ~20 min to downtown"
+        },
+        {
+          "time": "1:30PM",
+          "activity": "Check into Federal Hill or Fell's Point Airbnb"
+        },
+        {
+          "time": "2:30PM",
+          "activity": "Brewer's Art (Mount Vernon) + brewery hop"
+        },
+        {
+          "time": "5PM",
+          "activity": "Old Line Spirits tour & tasting"
+        },
+        {
+          "time": "7:30PM",
+          "activity": "The Prime Rib dinner (Mount Vernon, reservations)"
+        },
+        {
+          "time": "10PM",
+          "activity": "The Elk Room speakeasy (cigar bar, poker room)"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "9AM",
+          "activity": "Breakfast in Federal Hill/Fell's Point"
+        },
+        {
+          "time": "10:30AM",
+          "activity": "Golf at Pine Ridge OR Topgolf"
+        },
+        {
+          "time": "4PM",
+          "activity": "Fell's Point waterfront pubs, Abbey Burger"
+        },
+        {
+          "time": "6:30PM",
+          "activity": "The Capital Grille dinner"
+        },
+        {
+          "time": "9PM",
+          "activity": "Horseshoe Casino"
+        },
+        {
+          "time": "11:30PM",
+          "activity": "The Garden Rooftop (cigars, music)"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "10AM",
+          "activity": "Brunch in Federal Hill/Fell's Point"
+        },
+        {
+          "time": "11:30AM",
+          "activity": "Ravens game (if home) or Abbey Burger NFL watch party"
+        },
+        {
+          "time": "2PM",
+          "activity": "Pack up, check out"
+        },
+        {
+          "time": "3PM",
+          "activity": "Depart for BWI"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Cancun",
+    "airport": "CUN",
+    "flights": {
+      "BOS": [
+        396,
+        700
+      ],
+      "CLE": [
+        278,
+        900
+      ],
+      "CLT": [
+        369,
+        900
+      ]
+    },
+    "airbnb": [
+      160,
+      1200
+    ],
+    "activities": [
+      {
+        "name": "Harry's Steakhouse",
+        "desc": "Premium steakhouse, Hotel Zone",
+        "url": "https://www.harrys.com.mx"
+      },
+      {
+        "name": "H Rooftop Lounge",
+        "desc": "Rooftop bar, Hotel Zone",
+        "url": "https://www.hrooftop.com"
+      },
+      {
+        "name": "Cigar bars",
+        "desc": "Multiple cigar lounges in Hotel Zone",
+        "url": "https://www.cancuncigar.com"
+      },
+      {
+        "name": "Coco Bongo",
+        "desc": "Legendary nightlife show, Hotel Zone",
+        "url": "https://www.cocobongo.com.mx"
+      },
+      {
+        "name": "Mandala Beach Club",
+        "desc": "Day club, beach party",
+        "url": "https://www.mandala.com.mx"
+      },
+      {
+        "name": "Cancun Golf Club",
+        "desc": "18-hole, Hilton Golf Club",
+        "url": "https://www.cancungolfclub.com"
+      },
+      {
+        "name": "Xcaret Park",
+        "desc": "Eco-archaeological park, snorkeling, cenotes",
+        "url": "https://www.xcaret.com"
+      },
+      {
+        "name": "Isla Mujeres",
+        "desc": "Island boat trip, beach day",
+        "url": "https://www.isla-mujeres.net"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Afternoon",
+          "activity": "Arrive CUN, ADO bus/Uber to Hotel Zone Airbnb"
+        },
+        {
+          "time": "5PM",
+          "activity": "H Rooftop Lounge (sunset drinks)"
+        },
+        {
+          "time": "7PM",
+          "activity": "Harry's Steakhouse dinner"
+        },
+        {
+          "time": "10PM",
+          "activity": "Coco Bongo show/nightclub"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "9AM",
+          "activity": "Breakfast"
+        },
+        {
+          "time": "10AM",
+          "activity": "Isla Mujeres boat trip + beach day"
+        },
+        {
+          "time": "3PM",
+          "activity": "Mandala Beach Club"
+        },
+        {
+          "time": "7PM",
+          "activity": "Dinner at local Mexican restaurant"
+        },
+        {
+          "time": "10PM",
+          "activity": "Hotel Zone nightlife/bar crawl"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "9AM",
+          "activity": "Recovery brunch"
+        },
+        {
+          "time": "11AM",
+          "activity": "Beach time / pool"
+        },
+        {
+          "time": "1PM",
+          "activity": "Pack up, check out"
+        },
+        {
+          "time": "2PM",
+          "activity": "Depart for CUN"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Chicago",
+    "airport": "ORD",
+    "flights": {
+      "BOS": [
+        140,
+        380
+      ],
+      "CLE": [
+        120,
+        300
+      ],
+      "CLT": [
+        130,
+        350
+      ]
+    },
+    "airbnb": [
+      350,
+      900
+    ],
+    "activities": [
+      {
+        "name": "Lou Malnati's",
+        "desc": "Classic Chicago deep dish pizza",
+        "url": "https://www.loumalnatis.com"
+      },
+      {
+        "name": "Pequod's Pizza",
+        "desc": "Caramelized crust deep dish, local favorite",
+        "url": "https://www.pequodspizza.com"
+      },
+      {
+        "name": "Gibson's Bar & Steakhouse",
+        "desc": "Iconic Chicago steakhouse",
+        "url": "https://www.gibsonssteakhouse.com"
+      },
+      {
+        "name": "Chicago Cut Steakhouse",
+        "desc": "River North steakhouse",
+        "url": "https://www.chicagocutsteakhouse.com"
+      },
+      {
+        "name": "Chicago Architecture River Tour",
+        "desc": "Boat tour on the Chicago River",
+        "url": "https://www.chicagoarchitecture.org"
+      },
+      {
+        "name": "Second City",
+        "desc": "Legendary comedy club",
+        "url": "https://www.secondcity.com"
+      },
+      {
+        "name": "Kingston Mines",
+        "desc": "Classic Chicago blues club",
+        "url": "https://www.kingstonmines.com"
+      },
+      {
+        "name": "Buddy Guy's Legends",
+        "desc": "Blues club owned by Buddy Guy",
+        "url": "https://www.buddyguys.com"
+      },
+      {
+        "name": "The Drifter",
+        "desc": "Speakeasy in River North",
+        "url": "https://www.thedrifterbar.com"
+      },
+      {
+        "name": "The Violet Hour",
+        "desc": "Craft cocktail bar, Wicker Park",
+        "url": "https://www.theviolethour.com"
+      },
+      {
+        "name": "Revolution Brewing",
+        "desc": "Chicago craft brewery",
+        "url": "https://www.revbrew.com"
+      },
+      {
+        "name": "Iwan Ries & Co.",
+        "desc": "Oldest cigar shop in Chicago, lounge",
+        "url": "https://www.iwanries.com"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Afternoon",
+          "activity": "Arrive ORD, L train to Airbnb (River North/West Loop)"
+        },
+        {
+          "time": "",
+          "activity": "Late lunch: Lou Malnati's deep dish"
+        },
+        {
+          "time": "Afternoon",
+          "activity": "Chicago Architecture River Tour"
+        },
+        {
+          "time": "Evening",
+          "activity": "Gibson's or Chicago Cut steakhouse dinner"
+        },
+        {
+          "time": "Night",
+          "activity": "The Drifter speakeasy"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "Morning",
+          "activity": "Pequod's Pizza (lunch)"
+        },
+        {
+          "time": "Afternoon",
+          "activity": "Iwan Ries cigars + Revolution Brewing"
+        },
+        {
+          "time": "Evening",
+          "activity": "Dinner at Chicago Cut"
+        },
+        {
+          "time": "Night",
+          "activity": "Second City comedy → Kingston Mines blues → Buddy Guy's Legends"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "Morning",
+          "activity": "Recovery brunch (The Violet Hour cocktails)"
+        },
+        {
+          "time": "Afternoon",
+          "activity": "Last slice / drinks"
+        },
+        {
+          "time": "",
+          "activity": "Depart for ORD"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Dallas",
+    "airport": "DFW",
+    "flights": {
+      "BOS": [
+        270,
+        489
+      ],
+      "CLE": [
+        190,
+        450
+      ],
+      "CLT": [
+        250,
+        450
+      ]
+    },
+    "airbnb": [
+      400,
+      900
+    ],
+    "activities": [
+      {
+        "name": "Del Frisco's Double Eagle Steakhouse",
+        "desc": "Legendary Dallas steakhouse, Uptown. USDA Prime + Wagyu",
+        "url": "https://www.delfriscos.com/locations/dallas"
+      },
+      {
+        "name": "Fort Worth Stockyards & Billy Bob's Texas",
+        "desc": "World's Largest Honky-Tonk, cattle drives, bull riding",
+        "url": "https://www.fortworthstockyards.org/"
+      },
+      {
+        "name": "Deep Ellum Entertainment District",
+        "desc": "Premier nightlife/live music. Breweries, cocktail bars, venues",
+        "url": "https://www.deepellumtexas.com/"
+      },
+      {
+        "name": "Community Beer Co. + Peticolas Brewing",
+        "desc": "Two acclaimed Dallas breweries, Design District",
+        "url": "https://www.communitybeer.com/"
+      },
+      {
+        "name": "AT&T Stadium Tour",
+        "desc": "Cowboys' $1.2B stadium, locker rooms, field, press box",
+        "url": "https://www.attstadium.com/tours"
+      },
+      {
+        "name": "Klyde Warren Park & Uptown Bar Crawl",
+        "desc": "Urban deck park, food trucks, anchors Uptown crawl",
+        "url": "https://www.klydewarrenpark.org/"
+      },
+      {
+        "name": "Topgolf Dallas",
+        "desc": "Climate-controlled bays, food, drinks",
+        "url": "https://topgolf.com/us/dallas/"
+      },
+      {
+        "name": "Texas Live!",
+        "desc": "Entertainment complex next to AT&T Stadium. PBR Texas, beer garden",
+        "url": "https://www.texas-live.com/"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Afternoon",
+          "activity": "Arrive DFW, DART/rideshare to Airbnb (Uptown/Deep Ellum)"
+        },
+        {
+          "time": "3PM",
+          "activity": "Topgolf Dallas"
+        },
+        {
+          "time": "6:30PM",
+          "activity": "Del Frisco's Double Eagle Steakhouse"
+        },
+        {
+          "time": "9:30PM",
+          "activity": "Deep Ellum bar crawl"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "10AM",
+          "activity": "Brunch at Klyde Warren Park food trucks"
+        },
+        {
+          "time": "11:30AM",
+          "activity": "AT&T Stadium Tour (90 min)"
+        },
+        {
+          "time": "1:30PM",
+          "activity": "Texas Live! lunch & beers"
+        },
+        {
+          "time": "3:30PM",
+          "activity": "Fort Worth Stockyards (4PM cattle drive)"
+        },
+        {
+          "time": "6PM",
+          "activity": "Dinner at H3 Ranch or Cattlemen's (Stockyards)"
+        },
+        {
+          "time": "8:30PM",
+          "activity": "Billy Bob's Texas (World's Largest Honky-Tonk)"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "10:30AM",
+          "activity": "Community Beer Co. taproom"
+        },
+        {
+          "time": "12PM",
+          "activity": "Peticolas Brewing"
+        },
+        {
+          "time": "1:30PM",
+          "activity": "Uptown bar crawl - The Ginger Man, Happiest Hour"
+        },
+        {
+          "time": "3:30PM",
+          "activity": "Depart for DFW"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Denver",
+    "airport": "DEN",
+    "flights": {
+      "BOS": [
+        200,
+        480
+      ],
+      "CLE": [
+        180,
+        450
+      ],
+      "CLT": [
+        200,
+        450
+      ]
+    },
+    "airbnb": [
+      400,
+      1000
+    ],
+    "activities": [
+      {
+        "name": "RiNo Brewery Crawl",
+        "desc": "River North Art District brewery crawl",
+        "url": "https://www.rinodenver.com"
+      },
+      {
+        "name": "Red Rocks Amphitheatre",
+        "desc": "Iconic outdoor venue, hiking trails",
+        "url": "https://www.redrocksonline.com"
+      },
+      {
+        "name": "Denver Nuggets Game",
+        "desc": "NBA at Ball Arena, both nights",
+        "url": "https://www.nba.com/nuggets"
+      },
+      {
+        "name": "Churchill Bar",
+        "desc": "Cigar lounge, downtown Denver",
+        "url": "https://www.churchillbar.com"
+      },
+      {
+        "name": "LivWell Dispensary",
+        "desc": "Cannabis dispensary experience",
+        "url": "https://www.livwell.com"
+      },
+      {
+        "name": "Elway's",
+        "desc": "John Elway's steakhouse, Downtown",
+        "url": "https://www.elways.com"
+      },
+      {
+        "name": "Seven Grand",
+        "desc": "Whiskey bar, RiNo",
+        "url": "https://www.sevengrindenver.com"
+      },
+      {
+        "name": "Stranahan's Distillery",
+        "desc": "Colorado whiskey distillery tour",
+        "url": "https://www.stranahans.com"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Afternoon",
+          "activity": "Arrive DEN, light rail to Airbnb (LoDo/RiNo)"
+        },
+        {
+          "time": "Afternoon",
+          "activity": "LivWell dispensary"
+        },
+        {
+          "time": "Evening",
+          "activity": "Elway's steakhouse dinner"
+        },
+        {
+          "time": "Night",
+          "activity": "Nuggets game at Ball Arena"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "Morning",
+          "activity": "Red Rocks Amphitheatre (hiking + views)"
+        },
+        {
+          "time": "Afternoon",
+          "activity": "RiNo brewery crawl"
+        },
+        {
+          "time": "",
+          "activity": "Late afternoon: Stranahan's Distillery tour"
+        },
+        {
+          "time": "Evening",
+          "activity": "Churchill Bar cigars"
+        },
+        {
+          "time": "Night",
+          "activity": "Nuggets game at Ball Arena / Seven Grand whiskey bar"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "Morning",
+          "activity": "Recovery brunch"
+        },
+        {
+          "time": "Afternoon",
+          "activity": "Last drinks in LoDo"
+        },
+        {
+          "time": "",
+          "activity": "Depart for DEN"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Detroit",
+    "airport": "DTW",
+    "flights": {
+      "BOS": [
+        188,
+        450
+      ],
+      "CLE": [
+        233,
+        345
+      ],
+      "CLT": [
+        210,
+        270
+      ]
+    },
+    "airbnb": [
+      270,
+      800
+    ],
+    "activities": [
+      {
+        "name": "London Chop House",
+        "desc": "Classic Detroit steakhouse since 1938, cigar lounge & billiards downstairs",
+        "url": "https://www.londonchophouse.com/"
+      },
+      {
+        "name": "Big Rock Italian Chophouse",
+        "desc": "Birmingham, historic railroad depot, USDA Prime + Italian, cigar club",
+        "url": "https://www.bigrockchophouse.com/"
+      },
+      {
+        "name": "La Casa Cigar Lounge",
+        "desc": "Detroit's premier social cigar bar, downtown",
+        "url": "https://aicigarexplorer.com/guides/detroit"
+      },
+      {
+        "name": "Detroit Casinos",
+        "desc": "MGM Grand, MotorCity, Greektown. Table games, sportsbooks",
+        "url": "https://www.mgmgranddetroit.com/"
+      },
+      {
+        "name": "Baker's Keyboard Lounge",
+        "desc": "Legendary jazz venue since 1934, Ella Fitzgerald, Nat King Cole",
+        "url": "https://www.bakerskeyboardlounge.com/"
+      },
+      {
+        "name": "TV Lounge",
+        "desc": "Iconic Detroit techno nightclub, heated outdoor patio",
+        "url": "https://www.tvloungedetroit.com/"
+      },
+      {
+        "name": "Corktown Brewery & Bar Crawl",
+        "desc": "Sugar House, Two James Spirits, Batch Brewing. Walkable",
+        "url": "https://www.sugarhousedetroit.com/"
+      },
+      {
+        "name": "Ford Field / Little Caesars Arena",
+        "desc": "Lions (NFL), Red Wings (NHL), Pistons (NBA). Check Nov home games",
+        "url": "https://www.detroitlions.com/"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "12PM",
+          "activity": "Flights arrive DTW, Uber to Corktown Airbnb (~30 min)"
+        },
+        {
+          "time": "1:30PM",
+          "activity": "Lunch at Slows Bar BQ (Corktown institution)"
+        },
+        {
+          "time": "3PM",
+          "activity": "Explore Corktown, Michigan Central Station"
+        },
+        {
+          "time": "5PM",
+          "activity": "Sugar House craft cocktails"
+        },
+        {
+          "time": "6:30PM",
+          "activity": "London Chop House dinner (reserve ahead)"
+        },
+        {
+          "time": "9:30PM",
+          "activity": "Cigars at London Chop House downstairs lounge"
+        },
+        {
+          "time": "11PM",
+          "activity": "Greektown Casino"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "9:30AM",
+          "activity": "Breakfast at Folk Detroit"
+        },
+        {
+          "time": "10:30AM",
+          "activity": "Eastern Market (historic public market)"
+        },
+        {
+          "time": "1:30PM",
+          "activity": "Sports game (Lions/Red Wings/Pistons if home) OR Detroit Institute of Arts"
+        },
+        {
+          "time": "4PM",
+          "activity": "Corktown brewery crawl (Batch Brewing, Two James Spirits)"
+        },
+        {
+          "time": "6PM",
+          "activity": "Big Rock Italian Chophouse dinner (Birmingham)"
+        },
+        {
+          "time": "9PM",
+          "activity": "Cigar Club at Big Rock (2nd floor)"
+        },
+        {
+          "time": "10:30PM",
+          "activity": "TV Lounge (techno) or Baker's Keyboard Lounge (jazz)"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "9AM",
+          "activity": "Astro Coffee (Corktown)"
+        },
+        {
+          "time": "10AM",
+          "activity": "Check out, Detroit Riverwalk walk"
+        },
+        {
+          "time": "11:30AM",
+          "activity": "Brunch at Honest? John's Tavern"
+        },
+        {
+          "time": "1PM",
+          "activity": "La Casa Cigar Lounge (last cigar pickup)"
+        },
+        {
+          "time": "2PM",
+          "activity": "Depart for DTW (~30 min)"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Dublin",
+    "airport": "DUB",
+    "flights": {
+      "BOS": [
+        490,
+        807
+      ],
+      "CLE": [
+        628,
+        733
+      ],
+      "CLT": [
+        350,
+        830
+      ]
+    },
+    "airbnb": [
+      400,
+      2500
+    ],
+    "activities": [
+      {
+        "name": "Guinness Storehouse",
+        "desc": "Ireland's #1 attraction, 7-story experience, Gravity Bar 360° views. ~€20-25",
+        "url": "https://www.guinness-storehouse.com/en"
+      },
+      {
+        "name": "Jameson Distillery Bow St.",
+        "desc": "Original distillery site (1780), whiskey tasting tours. ~€25-35",
+        "url": "https://www.jamesonwhiskey.com/en-us/visit-us/jameson-distillery-bow-st"
+      },
+      {
+        "name": "The Brazen Head",
+        "desc": "Ireland's oldest pub (est. 1198), cobblestone courtyard, live traditional music nightly",
+        "url": "https://www.brazenhead.com/"
+      },
+      {
+        "name": "The Temple Bar Pub",
+        "desc": "Iconic red-fronted pub, live music daily from 2PM",
+        "url": "https://www.thetemplebarpub.com/"
+      },
+      {
+        "name": "Croke Park Stadium Tour",
+        "desc": "Europe's 4th-largest stadium (82,300), GAA museum. Check for Gaelic football/hurling matches. ~€18",
+        "url": "https://www.crokepark.ie/"
+      },
+      {
+        "name": "Aviva Stadium",
+        "desc": "Irish rugby/football national stadium. Check for November autumn rugby internationals. ~€15 tour, €50-120+ match",
+        "url": "https://www.avivastadium.ie/"
+      },
+      {
+        "name": "FX Buckley Steakhouse",
+        "desc": "Dublin's premier steakhouse family, butchers since 1890s, dry-aged Irish beef",
+        "url": "https://www.fxbuckley.ie/"
+      },
+      {
+        "name": "Portmarnock Golf Links",
+        "desc": "Championship links course, Bernhard Langer design, ~€80-150",
+        "url": "https://www.portmarnockgolflinks.ie/"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "5-7AM",
+          "activity": "Arrive DUB, clear immigration/customs"
+        },
+        {
+          "time": "8:30AM",
+          "activity": "Full Irish breakfast"
+        },
+        {
+          "time": "10AM",
+          "activity": "Guinness Storehouse (7 floors, Gravity Bar)"
+        },
+        {
+          "time": "1PM",
+          "activity": "Lunch at Porterhouse (Temple Bar)"
+        },
+        {
+          "time": "2:30PM",
+          "activity": "Check into Airbnb, rest (jet lag)"
+        },
+        {
+          "time": "5PM",
+          "activity": "The Brazen Head (oldest pub, live music)"
+        },
+        {
+          "time": "7:30PM",
+          "activity": "FX Buckley Steakhouse dinner (Temple Bar)"
+        },
+        {
+          "time": "9:30PM",
+          "activity": "Temple Bar pub crawl (The Temple Bar, The Stag's Head)"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "9AM",
+          "activity": "Full Irish breakfast"
+        },
+        {
+          "time": "10AM",
+          "activity": "Golf at Portmarnock Golf Links OR Croke Park tour/GAA match OR Aviva rugby international"
+        },
+        {
+          "time": "2PM",
+          "activity": "Lunch at The Church Bar (converted church)"
+        },
+        {
+          "time": "3:30PM",
+          "activity": "Jameson Distillery whiskey tasting tour"
+        },
+        {
+          "time": "6:30PM",
+          "activity": "Cigar and whiskey at hotel bar terrace"
+        },
+        {
+          "time": "8PM",
+          "activity": "Dinner at Dublin steakhouse/pub"
+        },
+        {
+          "time": "10PM",
+          "activity": "Grafton Street/Harcourt Street nightlife"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "8:30AM",
+          "activity": "Final Irish breakfast"
+        },
+        {
+          "time": "9:30AM",
+          "activity": "Trinity College + Ha'Penny Bridge photos"
+        },
+        {
+          "time": "10:30AM",
+          "activity": "Last pint at favorite pub"
+        },
+        {
+          "time": "12PM",
+          "activity": "Head to DUB (allow 2+ hours, US pre-clearance)"
+        },
+        {
+          "time": "2-5PM",
+          "activity": "Depart DUB (arrive US same day thanks to time zone + pre-clearance)"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Fort Lauderdale",
+    "airport": "FLL",
+    "flights": {
+      "BOS": [
+        157,
+        350
+      ],
+      "CLE": [
+        68,
+        284
+      ],
+      "CLT": [
+        111,
+        250
+      ]
+    },
+    "airbnb": [
+      300,
+      900
+    ],
+    "activities": [
+      {
+        "name": "Steak 954",
+        "desc": "Premier steakhouse, downtown",
+        "url": "https://www.steam954.com"
+      },
+      {
+        "name": "Capital Grille",
+        "desc": "Upscale steakhouse chain",
+        "url": "https://www.capitalgrille.com"
+      },
+      {
+        "name": "Ocean Prime",
+        "desc": "Upscale steakhouse/seafood",
+        "url": "https://www.oceanprime.com"
+      },
+      {
+        "name": "Las Olas Bar Crawl",
+        "desc": "Boutique bars and restaurants on Las Olas Blvd",
+        "url": "https://www.lasolasboulevard.com"
+      },
+      {
+        "name": "The Wharf",
+        "desc": "Waterfront bar/entertainment complex",
+        "url": "https://www.thewharfftl.com"
+      },
+      {
+        "name": "Funky Buddha Brewery",
+        "desc": "Award-winning local brewery",
+        "url": "https://www.funkybuddhabrewery.com"
+      },
+      {
+        "name": "Florida Panthers",
+        "desc": "NHL at Amerant Bank Arena, check Nov home games",
+        "url": "https://www.nhl.com/panthers"
+      },
+      {
+        "name": "Jacaranda Golf Club",
+        "desc": "Public 18-hole course",
+        "url": "https://www.jacarandagolfclub.com"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Afternoon",
+          "activity": "Arrive FLL, Uber to Airbnb"
+        },
+        {
+          "time": "4PM",
+          "activity": "Funky Buddha Brewery"
+        },
+        {
+          "time": "7PM",
+          "activity": "Steak 954 dinner"
+        },
+        {
+          "time": "10PM",
+          "activity": "Las Olas bar crawl"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "9AM",
+          "activity": "Golf at Jacaranda Golf Club"
+        },
+        {
+          "time": "1PM",
+          "activity": "Lunch on Las Olas"
+        },
+        {
+          "time": "4PM",
+          "activity": "The Wharf waterfront drinks"
+        },
+        {
+          "time": "7PM",
+          "activity": "Ocean Prime dinner"
+        },
+        {
+          "time": "10PM",
+          "activity": "Florida Panthers game (if home) or Himmarshee nightlife"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "10AM",
+          "activity": "Beach brunch"
+        },
+        {
+          "time": "12PM",
+          "activity": "Last drinks on Las Olas"
+        },
+        {
+          "time": "2PM",
+          "activity": "Depart for FLL"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Fort Myers",
+    "airport": "RSW",
+    "flights": {
+      "BOS": [
+        177,
+        887
+      ],
+      "CLE": [
+        88,
+        371
+      ],
+      "CLT": [
+        170,
+        374
+      ]
+    },
+    "airbnb": [
+      400,
+      700
+    ],
+    "activities": [
+      {
+        "name": "Capital Grille",
+        "desc": "Upscale steakhouse chain",
+        "url": "https://www.capitalgrille.com"
+      },
+      {
+        "name": "Prime 239 Steakhouse",
+        "desc": "Local Fort Myers steakhouse",
+        "url": "https://www.prime239.com"
+      },
+      {
+        "name": "World Famous Cigar Bar",
+        "desc": "Premier cigar bar, River District",
+        "url": "https://www.worldfamouscigarbar.com"
+      },
+      {
+        "name": "Ford's Garage",
+        "desc": "Themed restaurant/brewery, historic downtown",
+        "url": "https://www.fordsgarage.com"
+      },
+      {
+        "name": "Point Ybel Brewing",
+        "desc": "Local craft brewery",
+        "url": "https://www.pointybelbrewing.com"
+      },
+      {
+        "name": "River District Bar Crawl",
+        "desc": "Downtown Fort Myers walkable bars/restaurants",
+        "url": "https://www.downtownfortmyers.com"
+      },
+      {
+        "name": "Gulf Coast Town Center",
+        "desc": "Shopping, dining, entertainment complex",
+        "url": "https://www.gulfcoasttowncenter.com"
+      },
+      {
+        "name": "Golf",
+        "desc": "Multiple public courses including Heritage Palms, Eastwood",
+        "url": "https://www.golfnow.com"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Afternoon",
+          "activity": "Arrive RSW, Uber to River District Airbnb"
+        },
+        {
+          "time": "3PM",
+          "activity": "Point Ybel Brewing"
+        },
+        {
+          "time": "6PM",
+          "activity": "Ford's Garage dinner (themed, historic)"
+        },
+        {
+          "time": "9PM",
+          "activity": "World Famous Cigar Bar"
+        },
+        {
+          "time": "10:30PM",
+          "activity": "River District bar crawl"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "9AM",
+          "activity": "Golf at Heritage Palms or Eastwood"
+        },
+        {
+          "time": "1PM",
+          "activity": "Lunch at River District"
+        },
+        {
+          "time": "4PM",
+          "activity": "Beach time at Fort Myers Beach"
+        },
+        {
+          "time": "7PM",
+          "activity": "Prime 239 Steakhouse dinner"
+        },
+        {
+          "time": "10PM",
+          "activity": "Gulf Coast Town Center nightlife"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "10AM",
+          "activity": "Recovery brunch River District"
+        },
+        {
+          "time": "12PM",
+          "activity": "Last drinks, check out"
+        },
+        {
+          "time": "2PM",
+          "activity": "Depart for RSW"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Houston",
+    "airport": "IAH",
+    "flights": {
+      "BOS": [
+        210,
+        382
+      ],
+      "CLE": [
+        155,
+        510
+      ],
+      "CLT": [
+        170,
+        490
+      ]
+    },
+    "airbnb": [
+      300,
+      800
+    ],
+    "activities": [
+      {
+        "name": "Saint Arnold Brewing Co.",
+        "desc": "Texas' oldest craft brewery, 100-year-old space, beer garden. Tours daily",
+        "url": "https://saintarnold.com/"
+      },
+      {
+        "name": "8th Wonder Brewery & Distillery",
+        "desc": "EaDo hotspot, \"We Love Houston\" sign",
+        "url": "https://www.8thwonderbrew.com/"
+      },
+      {
+        "name": "Pappas Bros. Steakhouse",
+        "desc": "Premier Houston steakhouse, dry-aged prime, TX Michelin Sommelier of Year",
+        "url": "https://pappasbros.com/"
+      },
+      {
+        "name": "Anvil Bar & Refuge",
+        "desc": "Top 100 bar in the world, Montrose. Master mixologist Bobby Heugel",
+        "url": "https://anvilhouston.com/"
+      },
+      {
+        "name": "Space Center Houston",
+        "desc": "NASA Johnson Space Center visitor center, Mission Control, Saturn V",
+        "url": "https://spacecenter.org/"
+      },
+      {
+        "name": "Memorial Park Golf Course",
+        "desc": "Premier public 18-hole, recently renovated, 407 acres",
+        "url": "https://www.memorialparkgolfcourse.com/"
+      },
+      {
+        "name": "Hay Merchant",
+        "desc": "80 beers on tap, 5 casks, Montrose. Same group as Anvil",
+        "url": "https://www.haymerchant.com/"
+      },
+      {
+        "name": "Continental Club / Armadillo Palace",
+        "desc": "Live music, Texas roadhouse",
+        "url": "https://continentalclub.com/houston/"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "",
+          "activity": "Arrive IAH, Uber to Airbnb (Montrose/Heights)"
+        },
+        {
+          "time": "1PM",
+          "activity": "Lunch at Lankford Grocery (Montrose burgers)"
+        },
+        {
+          "time": "3PM",
+          "activity": "Saint Arnold Brewing (tour + beer garden)"
+        },
+        {
+          "time": "5PM",
+          "activity": "Market Square Park historic bars (Warren's Inn, Char Bar, La Carafe)"
+        },
+        {
+          "time": "7:30PM",
+          "activity": "Pappas Bros. Steakhouse"
+        },
+        {
+          "time": "10PM",
+          "activity": "Continental Club live music"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "9:30AM",
+          "activity": "Breakfast at Revival Market (Heights)"
+        },
+        {
+          "time": "11AM",
+          "activity": "Memorial Park Golf Course (18 holes, $60-90/person)"
+        },
+        {
+          "time": "2PM",
+          "activity": "Houston sports - Texans/Rockets game or Biggio's sports bar"
+        },
+        {
+          "time": "4PM",
+          "activity": "Anvil Bar & Refuge + Hay Merchant (next door)"
+        },
+        {
+          "time": "7PM",
+          "activity": "Dinner at Brennan's of Houston (Creole/Tex-Mex)"
+        },
+        {
+          "time": "9:30PM",
+          "activity": "Midtown bar crawl (Little Woodrow's, Wooster's Garden, Poison Girl)"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "10AM",
+          "activity": "Space Center Houston (NASA, ~3hrs)"
+        },
+        {
+          "time": "1PM",
+          "activity": "8th Wonder Brewery (final beers)"
+        },
+        {
+          "time": "2:30PM",
+          "activity": "Texas BBQ at The Pit Room (Montrose)"
+        },
+        {
+          "time": "4PM",
+          "activity": "A1 Cigar Bar & Lounge"
+        },
+        {
+          "time": "5PM",
+          "activity": "Depart for IAH"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Las Vegas",
+    "airport": "LAS",
+    "flights": {
+      "BOS": [
+        180,
+        450
+      ],
+      "CLE": [
+        180,
+        400
+      ],
+      "CLT": [
+        200,
+        450
+      ]
+    },
+    "airbnb": [
+      300,
+      750
+    ],
+    "activities": [
+      {
+        "name": "Bavette's Steakhouse",
+        "desc": "Premier Vegas steakhouse, Park MGM",
+        "url": "https://www.bavettessteakhouse.com"
+      },
+      {
+        "name": "Eight Lounge",
+        "desc": "Cigar lounge at The Venetian/Palazzo",
+        "url": "https://eightlounge.venetian.com"
+      },
+      {
+        "name": "Circa Stadium Swim",
+        "desc": "Pool + sports watching, Downtown",
+        "url": "https://www.circalasvegas.com/stadium-swim"
+      },
+      {
+        "name": "Machine Gun Experience",
+        "desc": "Shooting range experience",
+        "url": "https://machinegunvegas.com"
+      },
+      {
+        "name": "Wynn Golf Club",
+        "desc": "18-hole championship course at Wynn",
+        "url": "https://www.wynnlasvegas.com/golf"
+      },
+      {
+        "name": "Cirque du Soleil \"O\"",
+        "desc": "Iconic water show at Bellagio",
+        "url": "https://www.cirquedusoleil.com/o"
+      },
+      {
+        "name": "Fremont Street Experience",
+        "desc": "Downtown LED canopy, street performers",
+        "url": "https://www.fremontstreet.com"
+      },
+      {
+        "name": "Laugh Factory",
+        "desc": "Comedy club at Tropicana",
+        "url": "https://www.laughfactory.com/las-vegas"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Afternoon",
+          "activity": "Arrive LAS, rideshare to Airbnb"
+        },
+        {
+          "time": "Evening",
+          "activity": "Dinner at Bavette's Steakhouse"
+        },
+        {
+          "time": "Night",
+          "activity": "Eight Lounge cigars at The Venetian"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "Morning",
+          "activity": "Wynn Golf Club (18 holes)"
+        },
+        {
+          "time": "Afternoon",
+          "activity": "Circa Stadium Swim (pool + sports)"
+        },
+        {
+          "time": "Evening",
+          "activity": "Cirque du Soleil \"O\" at Bellagio"
+        },
+        {
+          "time": "Night",
+          "activity": "Fremont Street Experience + Machine Gun Experience"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "Morning",
+          "activity": "Recovery brunch"
+        },
+        {
+          "time": "Afternoon",
+          "activity": "Laugh Factory comedy show"
+        },
+        {
+          "time": "",
+          "activity": "Depart for LAS"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Los Angeles",
+    "airport": "LAX",
+    "flights": {
+      "BOS": [
+        180,
+        450
+      ],
+      "CLE": [
+        220,
+        418
+      ],
+      "CLT": [
+        320,
+        489
+      ]
+    },
+    "airbnb": [
+      400,
+      1800
+    ],
+    "activities": [
+      {
+        "name": "Musso & Frank Grill",
+        "desc": "LA's oldest steakhouse (1919), old Hollywood classic. Martinis, dry-aged steaks",
+        "url": "https://www.mussoandfrank.com"
+      },
+      {
+        "name": "BOA Steakhouse",
+        "desc": "Sunset Strip, modern upscale. Wagyu, bone-in ribeye",
+        "url": "https://www.boasteak.com"
+      },
+      {
+        "name": "Grand Havana Room",
+        "desc": "Beverly Hills cigar lounge, members-only with guest access",
+        "url": "https://www.grandhavanaroom.com"
+      },
+      {
+        "name": "2nd Street Cigar Lounge",
+        "desc": "DTLA cigar lounge, walk-in humidor, relaxed vibe",
+        "url": "https://www.tripadvisor.com/Attractions-g32655-Activities-c20-t101-Los_Angeles_California.html"
+      },
+      {
+        "name": "Angel City Brewery",
+        "desc": "DTLA Arts District, 20+ taps, food trucks",
+        "url": "https://www.angelcitybrewery.com"
+      },
+      {
+        "name": "Rustic Canyon Golf Course",
+        "desc": "Best public-access value course in SoCal, walk-only, links-style",
+        "url": "https://www.rusticcanyongolf.com"
+      },
+      {
+        "name": "Topgolf El Segundo",
+        "desc": "Climate-controlled bays, near LAX",
+        "url": "https://topgolf.com/us/el-segundo/"
+      },
+      {
+        "name": "Crypto.com Arena / Intuit Dome",
+        "desc": "Lakers & Clippers. Check for Nov home games",
+        "url": "https://www.cryptoarena.com"
+      },
+      {
+        "name": "Level 8 / Moxy Downtown",
+        "desc": "Multi-level nightlife megaplex, DTLA",
+        "url": "https://www.marriott.com/hotels/travel/laxdt-moxy-los-angeles-downtown/"
+      },
+      {
+        "name": "Spire 73",
+        "desc": "73rd floor rooftop bar, highest open-air bar in Western Hemisphere",
+        "url": "https://www.spire73.com"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Morning",
+          "activity": "Flights to LAX, Uber to WeHo Airbnb (~30-45 min)"
+        },
+        {
+          "time": "12PM",
+          "activity": "Check in, In-N-Out Burger lunch"
+        },
+        {
+          "time": "2PM",
+          "activity": "Topgolf El Segundo"
+        },
+        {
+          "time": "6:30PM",
+          "activity": "2nd Street Cigar Lounge (DTLA)"
+        },
+        {
+          "time": "8:30PM",
+          "activity": "Musso & Frank Grill dinner"
+        },
+        {
+          "time": "11PM",
+          "activity": "Spire 73 rooftop bar"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "8:30AM",
+          "activity": "Breakfast at Republique"
+        },
+        {
+          "time": "10AM",
+          "activity": "Rustic Canyon Golf (18 holes, ~4.5hrs) or Wilson/Harding at Griffith Park"
+        },
+        {
+          "time": "4PM",
+          "activity": "Angel City Brewery (Arts District)"
+        },
+        {
+          "time": "6PM",
+          "activity": "Check Lakers/Clippers schedule"
+        },
+        {
+          "time": "7PM",
+          "activity": "BOA Steakhouse dinner (Sunset Strip)"
+        },
+        {
+          "time": "10PM",
+          "activity": "Level 8 / Moxy Downtown or Sunset Strip bars"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "9AM",
+          "activity": "Brunch at The Griddle Cafe (WeHo)"
+        },
+        {
+          "time": "10:30AM",
+          "activity": "Grand Havana Room cigars (Beverly Hills)"
+        },
+        {
+          "time": "12:30PM",
+          "activity": "Walk Rodeo Drive"
+        },
+        {
+          "time": "1:30PM",
+          "activity": "Final lunch at Grand Central Market (DTLA)"
+        },
+        {
+          "time": "3:30PM",
+          "activity": "Head to LAX (allow 45-60 min from WeHo)"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Miami",
+    "airport": "MIA",
+    "flights": {
+      "BOS": [
+        120,
+        400
+      ],
+      "CLE": [
+        150,
+        400
+      ],
+      "CLT": [
+        100,
+        350
+      ]
+    },
+    "airbnb": [
+      600,
+      1200
+    ],
+    "activities": [
+      {
+        "name": "Prime 112",
+        "desc": "Iconic Miami Beach steakhouse",
+        "url": "https://www.prime112.com"
+      },
+      {
+        "name": "Little Havana Cigar Factory",
+        "desc": "Cigar rolling in Little Havana",
+        "url": "https://www.littlehavanacigarfactory.com"
+      },
+      {
+        "name": "Cerveceria La Tropical",
+        "desc": "Miami brewery, Wynwood area",
+        "url": "https://www.cervecerialatropical.com"
+      },
+      {
+        "name": "Nikki Beach",
+        "desc": "Beach club, South Beach",
+        "url": "https://www.nikkibeach.com/miami"
+      },
+      {
+        "name": "Deep Sea Fishing",
+        "desc": "Charter fishing from Miami Beach Marina",
+        "url": "https://www.miamicharterfishing.com"
+      },
+      {
+        "name": "Crandon Golf at Key Biscayne",
+        "desc": "Public golf course",
+        "url": "https://www.crandonblogolf.com"
+      },
+      {
+        "name": "LIV Nightclub",
+        "desc": "Premier Miami nightclub at Fontainebleau",
+        "url": "https://www.livnightclub.com"
+      },
+      {
+        "name": "Basement Bowl",
+        "desc": "Bowling + arcade at The Eden Roc",
+        "url": "https://www.basementmiami.com"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Afternoon",
+          "activity": "Arrive MIA, rideshare to Airbnb"
+        },
+        {
+          "time": "Evening",
+          "activity": "Dinner at Prime 112 (South Beach)"
+        },
+        {
+          "time": "Night",
+          "activity": "LIV Nightclub at Fontainebleau (Heat game night)"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "Morning",
+          "activity": "Crandon Golf at Key Biscayne"
+        },
+        {
+          "time": "Afternoon",
+          "activity": "Deep sea fishing charter"
+        },
+        {
+          "time": "",
+          "activity": "Late afternoon: Cerveceria La Tropical brewery"
+        },
+        {
+          "time": "Evening",
+          "activity": "Dinner + Little Havana cigars"
+        },
+        {
+          "time": "Night",
+          "activity": "Nikki Beach / Heat game"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "Morning",
+          "activity": "Recovery brunch at South Beach"
+        },
+        {
+          "time": "Afternoon",
+          "activity": "Basement Bowl (bowling + arcade)"
+        },
+        {
+          "time": "",
+          "activity": "Depart for MIA"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Minneapolis",
+    "airport": "MSP",
+    "flights": {
+      "BOS": [
+        197,
+        450
+      ],
+      "CLE": [
+        160,
+        300
+      ],
+      "CLT": [
+        239,
+        450
+      ]
+    },
+    "airbnb": [
+      240,
+      900
+    ],
+    "activities": [
+      {
+        "name": "Manny's Steakhouse",
+        "desc": "Legendary Minneapolis steakhouse",
+        "url": "https://www.mannyssteakhouse.com"
+      },
+      {
+        "name": "Murray's Steakhouse",
+        "desc": "Classic Minneapolis steakhouse, \"Silver Butter Knife Steak.\"",
+        "url": "https://www.murraysrestaurant.com"
+      },
+      {
+        "name": "Porzana",
+        "desc": "Upscale Argentine steakhouse",
+        "url": "https://www.porzanarestaurant.com"
+      },
+      {
+        "name": "Seven Steakhouse",
+        "desc": "Ultra-lounge steakhouse, sushi",
+        "url": "https://www.sevenmpls.com"
+      },
+      {
+        "name": "Stogies On Grand",
+        "desc": "Cigar lounge, downtown",
+        "url": "https://www.stogiesongrand.com"
+      },
+      {
+        "name": "Indeed Brewing",
+        "desc": "NE Minneapolis brewery, taproom",
+        "url": "https://www.indeedbrewing.com"
+      },
+      {
+        "name": "NE Minneapolis Brewery Crawl",
+        "desc": "10+ breweries in walkable district",
+        "url": "https://www.neminneapolis.com"
+      },
+      {
+        "name": "Topgolf Brooklyn Center",
+        "desc": "Climate-controlled bays",
+        "url": "https://topgolf.com/us/brooklyn-center/"
+      },
+      {
+        "name": "Prohibition Bar",
+        "desc": "Speakeasy-style cocktail bar",
+        "url": "https://www.prohibitionmpls.com"
+      },
+      {
+        "name": "The Local",
+        "desc": "Irish pub, downtown, popular sports watching",
+        "url": "https://www.thelocalmpls.com"
+      },
+      {
+        "name": "Target Center / U.S. Bank Stadium",
+        "desc": "Timberwolves (NBA), Vikings (NFL). Check Nov home games",
+        "url": "https://www.nba.com/timberwolves"
+      },
+      {
+        "name": "Xcel Energy Center",
+        "desc": "Minnesota Wild (NHL). Check Nov home games",
+        "url": "https://www.nhl.com/wild"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Afternoon",
+          "activity": "Arrive MSP, Uber to NE Minneapolis Airbnb"
+        },
+        {
+          "time": "3PM",
+          "activity": "Indeed Brewing + NE brewery crawl"
+        },
+        {
+          "time": "7PM",
+          "activity": "Manny's Steakhouse dinner"
+        },
+        {
+          "time": "10PM",
+          "activity": "Prohibition speakeasy cocktails"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "9AM",
+          "activity": "Breakfast"
+        },
+        {
+          "time": "10AM",
+          "activity": "Topgolf (climate-controlled, cold weather option)"
+        },
+        {
+          "time": "1PM",
+          "activity": "Lunch at The Local (Irish pub, sports)"
+        },
+        {
+          "time": "3PM",
+          "activity": "Stogies On Grand cigars"
+        },
+        {
+          "time": "6PM",
+          "activity": "Timberwolves/Wild game (if home) OR Murray's dinner"
+        },
+        {
+          "time": "8PM",
+          "activity": "Murray's or Porzana dinner"
+        },
+        {
+          "time": "10PM",
+          "activity": "Seven Steakhouse ultra-lounge / downtown bars"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "10AM",
+          "activity": "Recovery brunch"
+        },
+        {
+          "time": "12PM",
+          "activity": "Check out, last drinks"
+        },
+        {
+          "time": "2PM",
+          "activity": "Depart for MSP"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Montreal",
+    "airport": "YUL",
+    "flights": {
+      "BOS": [
+        178,
+        370
+      ],
+      "CLE": [
+        350,
+        550
+      ],
+      "CLT": [
+        400,
+        534
+      ]
+    },
+    "airbnb": [
+      300,
+      700
+    ],
+    "activities": [
+      {
+        "name": "Rib 'N Reef Steakhouse & Cigar Lounge",
+        "desc": "Montreal's premier steakhouse since 1965, table-side Caesar, flambé steaks, cigar lounge, live jazz Fri/Sat",
+        "url": "https://www.restomontreal.ca/resto/rib-n-reef-steakhouse-cigar-lounge-town-of-mont-royal/81/en/"
+      },
+      {
+        "name": "Gibby's Steakhouse",
+        "desc": "Classic Old Montreal, 18th-century building, dry-aged prime rib, cigar lounge",
+        "url": "https://www.themain.com/guide/best-steakhouses-montreal"
+      },
+      {
+        "name": "Stogies Cigar Lounge",
+        "desc": "Downtown, rare Cuban cigars, single-malt scotch",
+        "url": "https://www.tripadvisor.com/Attractions-g155032-Activities-c20-t99-Montreal_Quebec.html"
+      },
+      {
+        "name": "Dieu du Ciel! Brewpub",
+        "desc": "Montreal's most famous brewery, 20+ taps, Peche Mortel imperial stout",
+        "url": "https://dieuduciel.com/en/montreal-brewpub/"
+      },
+      {
+        "name": "Vices & Versa",
+        "desc": "40+ beers on tap, St-Laurent Blvd",
+        "url": "https://wanderlog.com/list/geoCategory/12491/best-montreal-breweries-and-craft-beer"
+      },
+      {
+        "name": "Bell Centre / Montreal Canadiens",
+        "desc": "NHL, most storied franchise (24 Stanley Cups). Check 2026-27 schedule",
+        "url": "https://www.nhl.com/canadiens"
+      },
+      {
+        "name": "La Voûte",
+        "desc": "Speakeasy in former bank vault, Old Montreal, live jazz/DJ",
+        "url": "https://www.reformatt.com/montreal-nightlife-guide"
+      },
+      {
+        "name": "Crescent Street Nightlife",
+        "desc": "30+ bars in few blocks downtown",
+        "url": "https://www.gertscampusbar.ca/best-nightlife-in-montreal-ultimate-party-guide-2025/"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Morning",
+          "activity": "Flights to YUL (BOS nonstop 1h17m, CLE/CLT 1-stop)"
+        },
+        {
+          "time": "2PM",
+          "activity": "Arrive, 747 Express Bus or Uber to Plateau Airbnb"
+        },
+        {
+          "time": "4PM",
+          "activity": "Walk Old Montreal (cobblestone streets, Notre-Dame Basilica)"
+        },
+        {
+          "time": "6:30PM",
+          "activity": "Rib 'N Reef Steakhouse dinner (reserve ahead, live jazz)"
+        },
+        {
+          "time": "9:30PM",
+          "activity": "Cigars at Rib 'N Reef lounge or Stogies"
+        },
+        {
+          "time": "11PM",
+          "activity": "Crescent Street bar crawl"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "9:30AM",
+          "activity": "Montreal bagels (St-Viateur or Fairmount)"
+        },
+        {
+          "time": "10:30AM",
+          "activity": "Mount Royal Park (panoramic city views)"
+        },
+        {
+          "time": "12PM",
+          "activity": "Schwartz's Deli (world-famous smoked meat)"
+        },
+        {
+          "time": "1:30PM",
+          "activity": "Dieu du Ciel! brewpub"
+        },
+        {
+          "time": "3PM",
+          "activity": "St-Laurent Blvd bar hop (Vices & Versa)"
+        },
+        {
+          "time": "5PM",
+          "activity": "Canadiens game at Bell Centre (if home)"
+        },
+        {
+          "time": "7:30PM",
+          "activity": "Gibby's Steakhouse dinner (Old Montreal)"
+        },
+        {
+          "time": "10PM",
+          "activity": "La Voûte speakeasy (former bank vault)"
+        },
+        {
+          "time": "12AM",
+          "activity": "Old Montreal bars (open till 3AM)"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "9AM",
+          "activity": "Recovery brunch at L'Avenue (legendary, expect a line)"
+        },
+        {
+          "time": "11:30AM",
+          "activity": "Check out, head to YUL (allow 2.5-3hrs for US pre-clearance)"
+        },
+        {
+          "time": "Afternoon",
+          "activity": "Flights home"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Nashville",
+    "airport": "BNA",
+    "flights": {
+      "BOS": [
+        160,
+        550
+      ],
+      "CLE": [
+        160,
+        400
+      ],
+      "CLT": [
+        150,
+        350
+      ]
+    },
+    "airbnb": [
+      400,
+      1200
+    ],
+    "activities": [
+      {
+        "name": "Tootsie's Orchid Lounge",
+        "desc": "Legendary Broadway honky-tonk",
+        "url": "https://www.tootsies.net"
+      },
+      {
+        "name": "Martin's BBQ Joint",
+        "desc": "Nashville hot chicken & BBQ",
+        "url": "https://www.martinsbbqjoint.com"
+      },
+      {
+        "name": "Nelson's Green Brier Distillery",
+        "desc": "Bourbon distillery tours",
+        "url": "https://nelsonsgreenbrier.com"
+      },
+      {
+        "name": "Red Phone Booth",
+        "desc": "Cigar lounge speakeasy",
+        "url": "https://www.redphonebooth.com"
+      },
+      {
+        "name": "Pedal Tavern",
+        "desc": "Nashville Pedal Tavern bike tour",
+        "url": "https://www.nashvillepedaltavern.com"
+      },
+      {
+        "name": "Acme Feed & Seed",
+        "desc": "Multi-level bar/restaurant on Broadway",
+        "url": "https://www.theacmenashville.com"
+      },
+      {
+        "name": "Ryman Auditorium",
+        "desc": "\"Mother Church of Country Music\" tour",
+        "url": "https://www.ryman.com"
+      },
+      {
+        "name": "Predators Game",
+        "desc": "Nashville Predators NHL, Sat Nov 8 2:30pm at Bridgestone Arena",
+        "url": "https://www.nhl.com/predators"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Afternoon",
+          "activity": "Arrive BNA, rideshare to Airbnb"
+        },
+        {
+          "time": "Evening",
+          "activity": "Martin's BBQ Joint dinner"
+        },
+        {
+          "time": "Night",
+          "activity": "Broadway honky-tonks (Tootsie's, Acme Feed & Seed)"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "Morning",
+          "activity": "Pedal Tavern Nashville bike tour"
+        },
+        {
+          "time": "Afternoon",
+          "activity": "Predators game 2:30pm at Bridgestone Arena"
+        },
+        {
+          "time": "Evening",
+          "activity": "Nelson's Green Brier Distillery"
+        },
+        {
+          "time": "Night",
+          "activity": "Red Phone Booth cigar lounge"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "Morning",
+          "activity": "Ryman Auditorium tour"
+        },
+        {
+          "time": "",
+          "activity": "Brunch"
+        },
+        {
+          "time": "",
+          "activity": "Depart for BNA"
+        }
+      ]
+    }
+  },
+  {
+    "city": "New York",
+    "airport": "LGA/JFK/EWR",
+    "flights": {
+      "BOS": [
+        130,
+        450
+      ],
+      "CLE": [
+        177,
+        400
+      ],
+      "CLT": [
+        186,
+        500
+      ]
+    },
+    "airbnb": [
+      400,
+      1600
+    ],
+    "activities": [
+      {
+        "name": "Keens Steakhouse",
+        "desc": "NYC institution since 1885, legendary mutton chop, pipe club ceiling",
+        "url": "https://www.keens.com"
+      },
+      {
+        "name": "Hawksmoor",
+        "desc": "British import, dry-aged ribeye, Art Deco",
+        "url": "https://thehawksmoor.com/restaurants/new-york/"
+      },
+      {
+        "name": "Old Homestead Steak House",
+        "desc": "NYC's oldest steakhouse (1868), Meatpacking",
+        "url": "https://www.theoldhomesteadsteakhouse.com"
+      },
+      {
+        "name": "Club Macanudo",
+        "desc": "NYC's premier cigar lounge, UES, leather chairs, humidor",
+        "url": "https://www.clubmacanudo.com"
+      },
+      {
+        "name": "Brooklyn Brewery",
+        "desc": "Iconic craft brewery, Williamsburg",
+        "url": "https://brooklynbrewery.com"
+      },
+      {
+        "name": "Chelsea Piers Golf Club",
+        "desc": "Year-round indoor golf, heated range, simulators",
+        "url": "https://www.chelseapiers.com/golf"
+      },
+      {
+        "name": "Madison Square Garden",
+        "desc": "Knicks/Rangers, check Nov home games",
+        "url": "https://www.msg.com"
+      },
+      {
+        "name": "Meatpacking & LES Nightlife",
+        "desc": "Le Bain rooftop, Please Don't Tell speakeasy, Attaboy cocktails",
+        "url": "https://www.moveoutcleaningservicenyc.net/blog/which-nyc-neighborhood-has-the-best-nightlife-in-2025"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "12PM",
+          "activity": "Arrive NYC, Uber to Williamsburg Airbnb"
+        },
+        {
+          "time": "2:30PM",
+          "activity": "Brooklyn Brewery (flights, tour)"
+        },
+        {
+          "time": "4PM",
+          "activity": "Williamsburg explore"
+        },
+        {
+          "time": "6:30PM",
+          "activity": "Keens Steakhouse dinner (reservations essential)"
+        },
+        {
+          "time": "9:30PM",
+          "activity": "Meatpacking District nightlife (Le Bain rooftop)"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "9AM",
+          "activity": "Bagels & coffee"
+        },
+        {
+          "time": "10AM",
+          "activity": "Chelsea Piers Golf (simulators, heated range)"
+        },
+        {
+          "time": "12:30PM",
+          "activity": "Lunch at Chelsea Market"
+        },
+        {
+          "time": "2PM",
+          "activity": "Walk the High Line"
+        },
+        {
+          "time": "3:30PM",
+          "activity": "Club Macanudo cigars (UES)"
+        },
+        {
+          "time": "6PM",
+          "activity": "Knicks/Rangers at MSG (if home game)"
+        },
+        {
+          "time": "8:30PM",
+          "activity": "Hawksmoor dinner (Gramercy)"
+        },
+        {
+          "time": "10:30PM",
+          "activity": "LES speakeasy bar crawl (Please Don't Tell, Attaboy)"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "10AM",
+          "activity": "Brunch (Clinton Street Baking Company)"
+        },
+        {
+          "time": "11:30AM",
+          "activity": "Old Homestead lunch (Meatpacking)"
+        },
+        {
+          "time": "1PM",
+          "activity": "SoHo/Greenwich Village walk"
+        },
+        {
+          "time": "2:30PM",
+          "activity": "Head to airport"
+        },
+        {
+          "time": "4-6PM",
+          "activity": "Flights home"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Newark",
+    "airport": "EWR",
+    "flights": {
+      "BOS": [
+        149,
+        300
+      ],
+      "CLE": [
+        187,
+        350
+      ],
+      "CLT": [
+        92,
+        400
+      ]
+    },
+    "airbnb": [
+      300,
+      800
+    ],
+    "activities": [
+      {
+        "name": "Dino & Harry's Steakhouse",
+        "desc": "Hoboken, classic old-school, 150-year-old clock, piano, downstairs cigar lounge",
+        "url": "https://thedigestonline.com/dining/best-steakhouses-new-jersey/"
+      },
+      {
+        "name": "Del Frisco's Grille",
+        "desc": "Hoboken waterfront, Manhattan skyline views",
+        "url": "https://www.opentable.com/cuisine/best-steakhouse-restaurants-hoboken-nj"
+      },
+      {
+        "name": "Jimenez Cigar Lounge",
+        "desc": "Newark, family-owned since 1903, 20+ hand-rolled cigars, two parlors",
+        "url": "https://www.newarkhappening.com/things-to-do/tours-itineraries/guys-night-out/"
+      },
+      {
+        "name": "Little Bar",
+        "desc": "Newark speakeasy above cigar shop, craft cocktails, live music",
+        "url": "https://njmonthly.com/articles/eat-drink/the-best-bars-in-new-jersey/"
+      },
+      {
+        "name": "Weequahic Golf Course",
+        "desc": "Oldest public golf course in NJ, ~6,000 yards",
+        "url": "https://www.newarkhappening.com/things-to-do/tours-itineraries/guys-night-out/"
+      },
+      {
+        "name": "Prudential Center / NJ Devils",
+        "desc": "NHL, check Nov home games",
+        "url": "https://www.prucenter.com/events"
+      },
+      {
+        "name": "Hoboken Bar Crawl",
+        "desc": "Washington St bars, waterfront skyline views, Pier A Park",
+        "url": "https://www.tripadvisor.com/Attractions-g46515-Activities-c20-t99-Hoboken_New_Jersey.html"
+      },
+      {
+        "name": "MetLife Stadium / MSG",
+        "desc": "Giants/Jets 15min away, Knicks/Rangers via PATH train",
+        "url": "https://visitnj.org/fan-tastic-spectator-sports-nj"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "12-3PM",
+          "activity": "Flights arrive EWR, check into Ironbound Airbnb"
+        },
+        {
+          "time": "4PM",
+          "activity": "Explore Ironbound (Portuguese/Brazilian restaurants, Ferry St)"
+        },
+        {
+          "time": "6PM",
+          "activity": "Del Frisco's Grille dinner (Hoboken waterfront)"
+        },
+        {
+          "time": "9PM",
+          "activity": "Hoboken bar crawl (Washington St)"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "8:30AM",
+          "activity": "Breakfast in Ironbound"
+        },
+        {
+          "time": "10AM",
+          "activity": "Weequahic Golf Course (18 holes)"
+        },
+        {
+          "time": "3PM",
+          "activity": "Jimenez Cigar Lounge (vintage smoking parlors)"
+        },
+        {
+          "time": "5:30PM",
+          "activity": "Little Bar (speakeasy, craft cocktails)"
+        },
+        {
+          "time": "7:30PM",
+          "activity": "Dino & Harry's Steakhouse dinner (Hoboken, piano music)"
+        },
+        {
+          "time": "10PM",
+          "activity": "Cigar lounge at Dino & Harry's (downstairs)"
+        },
+        {
+          "time": "11PM",
+          "activity": "Hoboken nightlife"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "9AM",
+          "activity": "Brunch in Ironbound or Hoboken"
+        },
+        {
+          "time": "11AM",
+          "activity": "Devils game at Prudential Center (if home) or MSG/MetLife"
+        },
+        {
+          "time": "1PM",
+          "activity": "Final group lunch"
+        },
+        {
+          "time": "3-5PM",
+          "activity": "Flights depart EWR"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Orlando",
+    "airport": "MCO",
+    "flights": {
+      "BOS": [
+        138,
+        450
+      ],
+      "CLE": [
+        58,
+        350
+      ],
+      "CLT": [
+        188,
+        500
+      ]
+    },
+    "airbnb": [
+      400,
+      1200
+    ],
+    "activities": [
+      {
+        "name": "Kres Chophouse",
+        "desc": "Premier downtown steakhouse in renovated historic church",
+        "url": "https://www.kreschophouse.com"
+      },
+      {
+        "name": "Christner's Prime Steak & Lobster",
+        "desc": "Local institution since 1993, USDA Prime, tableside Caesar",
+        "url": "https://www.christners.com"
+      },
+      {
+        "name": "Del Frisco's Double Eagle Steakhouse",
+        "desc": "High-end, International Drive, 32oz tomahawk",
+        "url": "https://www.delfriscos.com/locations/orlando"
+      },
+      {
+        "name": "Corona Cigar Company Diamond Crown Lounge",
+        "desc": "Best cigar lounge in Orlando, full bar, open till 1AM",
+        "url": "https://www.coronacigar.com"
+      },
+      {
+        "name": "Redlight Redlight Brewpub",
+        "desc": "Award-winning craft beer bar, 20+ taps",
+        "url": "https://www.redlightredlight.com"
+      },
+      {
+        "name": "Orange County National Golf Center",
+        "desc": "World-class public golf, Panther Lake & Crooked Cat, PGA-hosted. $75-150",
+        "url": "https://www.ocngolf.com"
+      },
+      {
+        "name": "Wall Street Plaza",
+        "desc": "8 bars in one courtyard complex, downtown nightlife epicenter",
+        "url": "https://www.wallstreetplaza.com"
+      },
+      {
+        "name": "Orlando Magic at Kia Center",
+        "desc": "Home games Fri Nov 7 7PM AND Sun Nov 9 6PM",
+        "url": "https://www.kiacenter.com"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Morning",
+          "activity": "Flights to MCO, Uber to Thornton Park Airbnb (~25 min)"
+        },
+        {
+          "time": "12:30PM",
+          "activity": "Lunch at Redlight Redlight Brewpub"
+        },
+        {
+          "time": "2PM",
+          "activity": "Corona Cigar Company lounge (stock up, relax)"
+        },
+        {
+          "time": "5:30PM",
+          "activity": "Pre-game drinks at Wall Street Plaza"
+        },
+        {
+          "time": "7PM",
+          "activity": "Orlando Magic game at Kia Center"
+        },
+        {
+          "time": "10PM",
+          "activity": "Wall Street Plaza bar hop (8 venues, open till 2AM)"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "8AM",
+          "activity": "Breakfast (Dexter's or Pom Pom's)"
+        },
+        {
+          "time": "9:30AM",
+          "activity": "Orange County National Golf (Panther Lake, ~4hrs)"
+        },
+        {
+          "time": "3PM",
+          "activity": "Return, pool time"
+        },
+        {
+          "time": "7PM",
+          "activity": "Kres Chophouse dinner"
+        },
+        {
+          "time": "10PM",
+          "activity": "Corona Cigar Co. nightcap"
+        },
+        {
+          "time": "11:30PM",
+          "activity": "Wall Street Plaza round 2"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "9:30AM",
+          "activity": "Brunch at Dexter's Thornton Park"
+        },
+        {
+          "time": "11AM",
+          "activity": "Check out"
+        },
+        {
+          "time": "12-4PM",
+          "activity": "Free time (Winter Park, I-Drive, or brewery)"
+        },
+        {
+          "time": "6PM",
+          "activity": "Orlando Magic game at Kia Center (second game)"
+        },
+        {
+          "time": "8:30PM",
+          "activity": "Head to MCO for late flights"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Philadelphia",
+    "airport": "PHL",
+    "flights": {
+      "BOS": [
+        182,
+        350
+      ],
+      "CLE": [
+        130,
+        280
+      ],
+      "CLT": [
+        200,
+        400
+      ]
+    },
+    "airbnb": [
+      300,
+      800
+    ],
+    "activities": [
+      {
+        "name": "Barclay Prime",
+        "desc": "Stephen Starr's flagship steakhouse, Rittenhouse",
+        "url": "https://www.myphillyalive.com/blog/23860/"
+      },
+      {
+        "name": "Ashton Cigar Bar",
+        "desc": "Rittenhouse premier cigar lounge, plush, chic",
+        "url": "https://www.inquirer.com/entertainment/philly-cigar-bars-lounges-20250110.html"
+      },
+      {
+        "name": "Yards Brewing Company",
+        "desc": "Iconic Philly craft brewery",
+        "url": "https://www.yardsbrewing.com/"
+      },
+      {
+        "name": "Philadelphia Distilling",
+        "desc": "PA's first craft distillery since Prohibition, Fishtown",
+        "url": "https://www.philadelphiadistilling.com/"
+      },
+      {
+        "name": "XFINITY Live!",
+        "desc": "Sports bar complex next to Wells Fargo Center",
+        "url": "https://www.visitphilly.com/features/nightlife/"
+      },
+      {
+        "name": "Philadelphia 76ers",
+        "desc": "Home game Sat Nov 8 7:30PM at Wells Fargo Center",
+        "url": "https://www.nba.com/sixers/schedule"
+      },
+      {
+        "name": "Stratus Rooftop Lounge",
+        "desc": "Upscale rooftop bar, Hotel Monaco",
+        "url": "https://nox-agency.com/philadelphia/guides/philadelphia-nightlife"
+      },
+      {
+        "name": "Cobbs Creek Golf Course",
+        "desc": "Historic public 18-hole, $35-55",
+        "url": "https://www.phillygolfcourses.com/"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Morning",
+          "activity": "Flights to PHL, SEPTA/Uber to Fishtown Airbnb"
+        },
+        {
+          "time": "2:30PM",
+          "activity": "Cheesesteak lunch (Angelo's or Dalessandro's)"
+        },
+        {
+          "time": "4PM",
+          "activity": "Philadelphia Distilling (cocktails, tour)"
+        },
+        {
+          "time": "5:30PM",
+          "activity": "Yards Brewing (tasting flight)"
+        },
+        {
+          "time": "7:30PM",
+          "activity": "Barclay Prime dinner (Rittenhouse, reserve ahead)"
+        },
+        {
+          "time": "10PM",
+          "activity": "Ashton Cigar Bar"
+        },
+        {
+          "time": "12AM",
+          "activity": "Stratus Rooftop or Fishtown bars"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "9AM",
+          "activity": "Breakfast (Green Eggs Cafe)"
+        },
+        {
+          "time": "10:30AM",
+          "activity": "Cobbs Creek Golf (18 holes, $35-55)"
+        },
+        {
+          "time": "2:30PM",
+          "activity": "Lunch at Reading Terminal Market"
+        },
+        {
+          "time": "4PM",
+          "activity": "Eastern State Penitentiary tour"
+        },
+        {
+          "time": "5:30PM",
+          "activity": "Pre-game at XFINITY Live!"
+        },
+        {
+          "time": "7:30PM",
+          "activity": "Sixers game at Wells Fargo Center"
+        },
+        {
+          "time": "10PM",
+          "activity": "Post-game XFINITY Live! or Fishtown bars"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "9:30AM",
+          "activity": "Recovery brunch (Sabrina's Cafe or Honey's)"
+        },
+        {
+          "time": "11AM",
+          "activity": "Check out"
+        },
+        {
+          "time": "11:30AM",
+          "activity": "Old City walk (Independence Hall, Liberty Bell)"
+        },
+        {
+          "time": "12:30PM",
+          "activity": "Reading Terminal Market (DiNic's roast pork)"
+        },
+        {
+          "time": "1:30PM",
+          "activity": "Depart for PHL"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Phoenix",
+    "airport": "PHX",
+    "flights": {
+      "BOS": [
+        300,
+        550
+      ],
+      "CLE": [
+        200,
+        450
+      ],
+      "CLT": [
+        250,
+        500
+      ]
+    },
+    "airbnb": [
+      300,
+      900
+    ],
+    "activities": [
+      {
+        "name": "Mastro's Steakhouse",
+        "desc": "High-end steakhouse, Old Town Scottsdale. Live music",
+        "url": "https://scottsdalespot.com/best-steakhouses-in-scottsdale/"
+      },
+      {
+        "name": "Steak 44",
+        "desc": "Top-rated Phoenix steakhouse, dry-aged cuts, tomahawk",
+        "url": "https://www.gayot.com/restaurants/best-phoenixscottsdale-az-top10-steakhouses_14px.html"
+      },
+      {
+        "name": "Fox Cigar Bar",
+        "desc": "Best cigar lounge in Scottsdale, leather chairs, premium selection",
+        "url": "https://scottsdalespot.com/best-scottsdale-bachelor-party/"
+      },
+      {
+        "name": "Cedar Room Fine Cigars & Lounge",
+        "desc": "Upscale cigar lounge, refined setting",
+        "url": "https://www.goodnightstay.com/blog/arizona-bachelor-party-playbook/"
+      },
+      {
+        "name": "TPC Scottsdale Stadium Course",
+        "desc": "Home of Waste Management Phoenix Open. $200-400 greens fees",
+        "url": "https://www.goodnightstay.com/blog/arizona-bachelor-party-playbook/"
+      },
+      {
+        "name": "Troon North Golf Club",
+        "desc": "Premier desert golf, Sonoran Desert views",
+        "url": "https://www.visitphoenix.com/travel-pros/itineraries/bachelor-party-itinerary/"
+      },
+      {
+        "name": "Roosevelt Row Brewery District",
+        "desc": "100+ breweries in metro, walkable district",
+        "url": "https://www.visitphoenix.com/travel-pros/itineraries/bachelor-party-itinerary/"
+      },
+      {
+        "name": "Old Town Scottsdale Nightlife",
+        "desc": "47 bars walkable. Maya Day+Nightclub, Second Story Liquor Bar, Bourbon Jacks",
+        "url": "https://scottsdalespot.com/best-scottsdale-bachelor-party/"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Morning",
+          "activity": "Flights arrive PHX"
+        },
+        {
+          "time": "2PM",
+          "activity": "Uber to Old Town Scottsdale Airbnb (~15 min)"
+        },
+        {
+          "time": "3:30PM",
+          "activity": "Roosevelt Row Brewery District crawl (DTLA)"
+        },
+        {
+          "time": "7:30PM",
+          "activity": "Mastro's Steakhouse dinner"
+        },
+        {
+          "time": "10PM",
+          "activity": "Fox Cigar Bar"
+        },
+        {
+          "time": "11:30PM",
+          "activity": "Old Town Scottsdale nightlife crawl"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "8AM",
+          "activity": "Breakfast (Overland or The Henry)"
+        },
+        {
+          "time": "9:30AM",
+          "activity": "TPC Scottsdale or Troon North Golf (18 holes)"
+        },
+        {
+          "time": "2PM",
+          "activity": "Post-golf lunch, patio beers"
+        },
+        {
+          "time": "3:30PM",
+          "activity": "Phoenix Suns game (if home) or Cedar Room cigars"
+        },
+        {
+          "time": "7PM",
+          "activity": "Suns game OR Steak 44 dinner"
+        },
+        {
+          "time": "10:30PM",
+          "activity": "Post-game drinks / Old Town late-night bars"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "9AM",
+          "activity": "Brunch (Hash Kitchen or Snooze)"
+        },
+        {
+          "time": "10:30AM",
+          "activity": "Camelback Mountain hike or Desert Botanical Garden"
+        },
+        {
+          "time": "12:30PM",
+          "activity": "Final group lunch in Old Town"
+        },
+        {
+          "time": "3PM",
+          "activity": "Depart for PHX"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Punta Cana",
+    "airport": "PUJ",
+    "flights": {
+      "BOS": [
+        355,
+        650
+      ],
+      "CLE": [
+        237,
+        491
+      ],
+      "CLT": [
+        268,
+        750
+      ]
+    },
+    "airbnb": [
+      240,
+      900
+    ],
+    "activities": [
+      {
+        "name": "Corales Golf Course",
+        "desc": "Tom Fazio 18-hole, 6 oceanfront holes, PGA Tour venue. $495/person + caddie",
+        "url": "https://www.puntacana.com/en/golf/corales-golf-course"
+      },
+      {
+        "name": "La Cana Golf Course",
+        "desc": "27-hole P.B. Dye, \"Pebble Beach of the Caribbean.\" $175/person",
+        "url": "https://www.puntacana.com/en/golf/la-cana-golf-course"
+      },
+      {
+        "name": "Cigar Country",
+        "desc": "Largest tobacconist in Caribbean, duty-free cigars, lounge",
+        "url": "https://cigarcountry.com/"
+      },
+      {
+        "name": "Juanillo Grill & Beach Club",
+        "desc": "Cap Cana beach club, day pass ~$30-50",
+        "url": "https://www.juanillogrillbeachclub.com/home"
+      },
+      {
+        "name": "Deep Sea Fishing Charter",
+        "desc": "Blue/White Marlin, Sailfish, Mahi. Half-day ~$750/group",
+        "url": "https://bigmarlinpuntacana.com/"
+      },
+      {
+        "name": "CocoBongo Punta Cana",
+        "desc": "Nightclub + theatrical show, open bar. $70+ entry, $165 VIP",
+        "url": "https://everythingpuntacana.com/things-to-do/punta-cana-nightlife/"
+      },
+      {
+        "name": "Hard Rock Hotel & Casino",
+        "desc": "Largest casino in DR, ORO Nightclub",
+        "url": "https://hotel.hardrock.com/punta-cana/casino-bars.aspx"
+      },
+      {
+        "name": "The Grill at Puntacana Resort",
+        "desc": "Argentine steakhouse, ocean views",
+        "url": "https://www.puntacana.com/en/golf/corales-golf-course"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Afternoon",
+          "activity": "Arrive PUJ, private transfer to Cap Cana villa (~10 min)"
+        },
+        {
+          "time": "Evening",
+          "activity": "Welcome dinner at The Grill (Argentine steakhouse)"
+        },
+        {
+          "time": "Night",
+          "activity": "Cigar Country - stock up on Dominican cigars"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "Morning",
+          "activity": "Golf at Corales ($495) or La Cana ($175)"
+        },
+        {
+          "time": "Afternoon",
+          "activity": "Juanillo Grill & Beach Club (beach, drinks, ceviche)"
+        },
+        {
+          "time": "Evening",
+          "activity": "Dinner at Brass Steakhouse (Finest Punta Cana)"
+        },
+        {
+          "time": "Night",
+          "activity": "CocoBongo show + Hard Rock Casino"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "Morning",
+          "activity": "Half-day deep sea fishing charter (~$750/group)"
+        },
+        {
+          "time": "",
+          "activity": "Late morning: Brunch at villa, pack up"
+        },
+        {
+          "time": "Afternoon",
+          "activity": "Depart PUJ (10 min from Cap Cana)"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Raleigh/Durham",
+    "airport": "RDU",
+    "flights": {
+      "BOS": [
+        166,
+        450
+      ],
+      "CLE": [
+        200,
+        400
+      ],
+      "CLT": [
+        150,
+        300
+      ]
+    },
+    "airbnb": [
+      300,
+      800
+    ],
+    "activities": [
+      {
+        "name": "Angus Barn",
+        "desc": "Legendary Raleigh steakhouse since 1960, wine cellar",
+        "url": "https://www.angusbarn.com"
+      },
+      {
+        "name": "Sullivan's Steakhouse",
+        "desc": "Upscale steakhouse, cigar-friendly",
+        "url": "https://www.sullivansteakhouse.com"
+      },
+      {
+        "name": "The Crunkleton",
+        "desc": "New 2025 steakhouse/spirits bar",
+        "url": "https://www.thecrunkleton.com"
+      },
+      {
+        "name": "Pipe & Pint Cigar Lounge",
+        "desc": "Durham cigar lounge",
+        "url": "https://www.pipeandpint.com"
+      },
+      {
+        "name": "Carolina Hurricanes",
+        "desc": "NHL at Lenovo Center, Raleigh. Check Nov home games",
+        "url": "https://www.nhl.com/hurricanes"
+      },
+      {
+        "name": "NC State Football",
+        "desc": "Carter-Finley Stadium, check Nov home game",
+        "url": "https://www.gopack.com"
+      },
+      {
+        "name": "Glenwood South Nightlife",
+        "desc": "Raleigh's premier bar/restaurant district",
+        "url": "https://www.glenwoodsouth.org"
+      },
+      {
+        "name": "Durham Brewery Crawl",
+        "desc": "Fullsteam Brewery, Ponysaurus, Durty Bull",
+        "url": "https://www.durham-nc.com"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Afternoon",
+          "activity": "Arrive RDU, Uber to Durham Downtown Airbnb"
+        },
+        {
+          "time": "3PM",
+          "activity": "Durham brewery crawl (Fullsteam, Ponysaurus)"
+        },
+        {
+          "time": "7PM",
+          "activity": "Angus Barn dinner (Raleigh, reserve ahead)"
+        },
+        {
+          "time": "10PM",
+          "activity": "Glenwood South bar crawl"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "9AM",
+          "activity": "Breakfast"
+        },
+        {
+          "time": "10:30AM",
+          "activity": "NC State football game (if home) or golf"
+        },
+        {
+          "time": "3PM",
+          "activity": "Pipe & Pint Cigar Lounge (Durham)"
+        },
+        {
+          "time": "7PM",
+          "activity": "Sullivan's Steakhouse or The Crunkleton dinner"
+        },
+        {
+          "time": "10PM",
+          "activity": "Hurricanes game (if home) or Glenwood South nightlife"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "10AM",
+          "activity": "Recovery brunch"
+        },
+        {
+          "time": "12PM",
+          "activity": "Check out, last drinks"
+        },
+        {
+          "time": "2PM",
+          "activity": "Depart for RDU"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Salt Lake City",
+    "airport": "SLC",
+    "flights": {
+      "BOS": [
+        264,
+        550
+      ],
+      "CLE": [
+        240,
+        500
+      ],
+      "CLT": [
+        250,
+        450
+      ]
+    },
+    "airbnb": [
+      240,
+      1000
+    ],
+    "activities": [
+      {
+        "name": "Urban Hill",
+        "desc": "Best fine dining in SLC (City Weekly 2025), industrial-chic, prime steaks",
+        "url": "https://urban-hill.com"
+      },
+      {
+        "name": "Spencer's For Steaks and Chops",
+        "desc": "Classic upscale steakhouse, Hilton SLC, USDA Prime",
+        "url": "https://www.hilton.com/en/hotels/slcchihi/hilton-salt-lake-city-center/dining/"
+      },
+      {
+        "name": "Beehive Cigars",
+        "desc": "Top-rated cigar lounge in SLC (Yelp #1), old-school classy",
+        "url": "https://www.yelp.com/biz/beehive-cigars-salt-lake-city"
+      },
+      {
+        "name": "Level Crossing Brewing Co.",
+        "desc": "Popular SLC craft brewery, welcoming taproom",
+        "url": "https://www.levelcrossingbrewing.com"
+      },
+      {
+        "name": "Water Witch",
+        "desc": "James Beard 2025 finalist bar, top 5 nationwide",
+        "url": "https://www.waterwitchslc.com"
+      },
+      {
+        "name": "Whiskey Street Cocktails & Dining",
+        "desc": "Whiskey-forward bar, top nightlife pick",
+        "url": "https://www.whiskeystreet.com"
+      },
+      {
+        "name": "Lake Effect",
+        "desc": "Craft cocktails, live music, basement speakeasy (The Rabbit Hole)",
+        "url": "https://www.lakeeffectslc.com"
+      },
+      {
+        "name": "Bonneville Golf Course",
+        "desc": "Public 18-hole, municipal, mountain backdrop",
+        "url": "https://www.slc-golf.com/bonneville"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Morning",
+          "activity": "Flights arrive SLC"
+        },
+        {
+          "time": "2PM",
+          "activity": "Check into Sugar House or Downtown Airbnb"
+        },
+        {
+          "time": "3PM",
+          "activity": "Level Crossing Brewing (afternoon beers)"
+        },
+        {
+          "time": "6:30PM",
+          "activity": "Urban Hill dinner (reserve ahead)"
+        },
+        {
+          "time": "9PM",
+          "activity": "Beehive Cigars"
+        },
+        {
+          "time": "10:30PM",
+          "activity": "Whiskey Street late-night cocktails"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "9:30AM",
+          "activity": "Breakfast local spot"
+        },
+        {
+          "time": "10:30AM",
+          "activity": "Bonneville Golf Course (18 holes, chilly but playable)"
+        },
+        {
+          "time": "3PM",
+          "activity": "Post-golf beers, Sugar House brewery crawl"
+        },
+        {
+          "time": "4:30PM",
+          "activity": "Jazz game (if scheduled) at Delta Center"
+        },
+        {
+          "time": "7:30PM",
+          "activity": "Spencer's For Steaks dinner"
+        },
+        {
+          "time": "10PM",
+          "activity": "Water Witch cocktails (James Beard finalist)"
+        },
+        {
+          "time": "11:30PM",
+          "activity": "Lake Effect nightcap"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "9AM",
+          "activity": "Brunch downtown"
+        },
+        {
+          "time": "10AM",
+          "activity": "Temple Square walk-through or Utah State Capitol"
+        },
+        {
+          "time": "11:30AM",
+          "activity": "Check out"
+        },
+        {
+          "time": "12PM",
+          "activity": "Final lunch downtown"
+        },
+        {
+          "time": "1PM",
+          "activity": "Depart for SLC (~15 min)"
+        }
+      ]
+    }
+  },
+  {
+    "city": "San Francisco",
+    "airport": "SFO",
+    "flights": {
+      "BOS": [
+        259,
+        478
+      ],
+      "CLE": [
+        160,
+        548
+      ],
+      "CLT": [
+        180,
+        494
+      ]
+    },
+    "airbnb": [
+      600,
+      2400
+    ],
+    "activities": [
+      {
+        "name": "House of Prime Rib",
+        "desc": "Iconic SF steakhouse since 1949, tableside carving",
+        "url": "https://houseofprimerib.net"
+      },
+      {
+        "name": "Golden Gate Park Golf Course",
+        "desc": "9-hole par-3, Golf Magazine rated",
+        "url": "https://www.goldengateparkgolf.com"
+      },
+      {
+        "name": "The Cigar Bar and Grill",
+        "desc": "Rare legal indoor cigar venue in CA",
+        "url": "https://www.cigarbarandgrill.com"
+      },
+      {
+        "name": "The Occidental Cigar Club",
+        "desc": "Classic SF cigar club, Financial District",
+        "url": "https://www.occidentalcigarclub.com"
+      },
+      {
+        "name": "Alcatraz Island Tour",
+        "desc": "Ferry to The Rock, audio tour. Book ahead",
+        "url": "https://www.alcatrazcruises.com"
+      },
+      {
+        "name": "SF Brewery Walking Tour",
+        "desc": "3 breweries, 4 hours, tastings",
+        "url": "https://www.airbnb.com/experiences/san-francisco/brewery-tours"
+      },
+      {
+        "name": "Urban Putt",
+        "desc": "Indoor mini golf + full bar, Mission District",
+        "url": "https://www.urbanputt.com"
+      },
+      {
+        "name": "SF Bay Cruise",
+        "desc": "1hr cruise under Golden Gate, around Alcatraz",
+        "url": "https://www.airbnb.com/experiences/san-francisco/bay-cruises"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Morning",
+          "activity": "Fly to SFO, BART/Uber to Airbnb"
+        },
+        {
+          "time": "2PM",
+          "activity": "Check in (SoMa/Mission)"
+        },
+        {
+          "time": "4PM",
+          "activity": "Cigar Bar and Grill - afternoon cigars"
+        },
+        {
+          "time": "7PM",
+          "activity": "House of Prime Rib - dinner (reservations essential)"
+        },
+        {
+          "time": "10PM",
+          "activity": "Bourbon & Branch speakeasy"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "8AM",
+          "activity": "Golden Gate Park Golf (9-hole par-3)"
+        },
+        {
+          "time": "10:30AM",
+          "activity": "Alcatraz Island Tour (book ferry ahead)"
+        },
+        {
+          "time": "2PM",
+          "activity": "Lunch at Ferry Building"
+        },
+        {
+          "time": "4PM",
+          "activity": "SF Brewery Walking Tour (3 breweries)"
+        },
+        {
+          "time": "8PM",
+          "activity": "Dinner at The Penthouse Club & Steakhouse (North Beach)"
+        },
+        {
+          "time": "11PM",
+          "activity": "North Beach bar crawl"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "9AM",
+          "activity": "Brunch at Zazie (Cole Valley)"
+        },
+        {
+          "time": "10:30AM",
+          "activity": "SF Bay Cruise"
+        },
+        {
+          "time": "12PM",
+          "activity": "Urban Putt - lunch + mini golf"
+        },
+        {
+          "time": "2PM",
+          "activity": "Occidental Cigar Club - final cigar"
+        },
+        {
+          "time": "4PM",
+          "activity": "Head to SFO"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Sarasota",
+    "airport": "SRQ",
+    "flights": {
+      "BOS": [
+        140,
+        350
+      ],
+      "CLE": [
+        120,
+        400
+      ],
+      "CLT": [
+        280,
+        450
+      ]
+    },
+    "airbnb": [
+      400,
+      1000
+    ],
+    "activities": [
+      {
+        "name": "Hyde Park Steakhouse",
+        "desc": "Premier Sarasota steakhouse",
+        "url": "https://www.hydeparksteakhouse.com"
+      },
+      {
+        "name": "Ocean Prime",
+        "desc": "Upscale steakhouse/seafood",
+        "url": "https://www.oceanprime.com"
+      },
+      {
+        "name": "Maduro Cigar Bar",
+        "desc": "Cigar lounge, downtown",
+        "url": "https://www.madurocigarbar.com"
+      },
+      {
+        "name": "Corona Cigar Company",
+        "desc": "Cigar lounge, Sarasota",
+        "url": "https://www.coronacigar.com"
+      },
+      {
+        "name": "Calusa Brewing",
+        "desc": "Local craft brewery",
+        "url": "https://www.calusabrewing.com"
+      },
+      {
+        "name": "Motorworks Brewing",
+        "desc": "Largest brewery in Sarasota, beer garden",
+        "url": "https://www.motorworksbrewing.com"
+      },
+      {
+        "name": "Bobby Jones Golf Club",
+        "desc": "Historic public golf course, Donald Ross design",
+        "url": "https://www.bobbyjonesgolfclub.com"
+      },
+      {
+        "name": "Tatum Ridge Golf",
+        "desc": "Public golf course",
+        "url": "https://www.tatumridge.com"
+      },
+      {
+        "name": "Downtown Sarasota Nightlife / Marina Jack",
+        "desc": "Waterfront bar/restaurant",
+        "url": "https://www.marinajack.com"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Afternoon",
+          "activity": "Arrive SRQ, Uber to Downtown Airbnb"
+        },
+        {
+          "time": "3PM",
+          "activity": "Motorworks Brewing (beer garden)"
+        },
+        {
+          "time": "7PM",
+          "activity": "Hyde Park Steakhouse dinner"
+        },
+        {
+          "time": "10PM",
+          "activity": "Maduro Cigar Bar + downtown bar crawl"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "8AM",
+          "activity": "Golf at Bobby Jones Golf Club (Donald Ross design)"
+        },
+        {
+          "time": "1PM",
+          "activity": "Lunch at St. Armands Circle"
+        },
+        {
+          "time": "3PM",
+          "activity": "Calusa Brewing"
+        },
+        {
+          "time": "7PM",
+          "activity": "Ocean Prime dinner"
+        },
+        {
+          "time": "10PM",
+          "activity": "Marina Jack waterfront drinks"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "10AM",
+          "activity": "Recovery brunch"
+        },
+        {
+          "time": "11:30AM",
+          "activity": "Siesta Key beach walk"
+        },
+        {
+          "time": "1PM",
+          "activity": "Last drinks, check out"
+        },
+        {
+          "time": "2:30PM",
+          "activity": "Depart for SRQ"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Seattle",
+    "airport": "SEA",
+    "flights": {
+      "BOS": [
+        273,
+        550
+      ],
+      "CLE": [
+        197,
+        422
+      ],
+      "CLT": [
+        376,
+        680
+      ]
+    },
+    "airbnb": [
+      300,
+      800
+    ],
+    "activities": [
+      {
+        "name": "Pike Place Market",
+        "desc": "Iconic public market, fish-throwing, original Starbucks",
+        "url": "https://www.pikeplacemarket.org/"
+      },
+      {
+        "name": "Space Needle",
+        "desc": "520ft observation deck, rotating glass floor",
+        "url": "https://www.spaceneedle.com/"
+      },
+      {
+        "name": "Museum of Pop Culture (MoPOP)",
+        "desc": "Frank Gehry building, music/sci-fi/gaming exhibits",
+        "url": "https://www.mopop.org/"
+      },
+      {
+        "name": "Canlis",
+        "desc": "Legendary fine dining since 1950, Lake Union views, prime steak. Jackets recommended",
+        "url": "https://canlis.com/"
+      },
+      {
+        "name": "Rain City Cigar",
+        "desc": "Premier cigar lounge, SoDo. Leather seating, humidor, beer & spirits",
+        "url": "https://www.raincitycigar.com/"
+      },
+      {
+        "name": "The Barrel Thief",
+        "desc": "300+ whiskeys, wine bar, Roosevelt/Fremont",
+        "url": "https://www.thebarrelthief.com/"
+      },
+      {
+        "name": "Ballard Brewery District",
+        "desc": "10+ breweries walkable. Stoup, Reuben's, Fremont, Peddler",
+        "url": "https://www.ballardbrewerydistrict.com/"
+      },
+      {
+        "name": "Lumen Field / T-Mobile Park",
+        "desc": "Seahawks/Sounders/Mariners. Check for Nov home games",
+        "url": "https://www.lumenfield.com/"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Afternoon",
+          "activity": "Arrive SEA-Tac, Link Light Rail ($3.50) or Lyft ($45) to Airbnb"
+        },
+        {
+          "time": "5PM",
+          "activity": "Pike Place Market (fish-throwing, original Starbucks, Beecher's Cheese)"
+        },
+        {
+          "time": "7:30PM",
+          "activity": "Dinner at The Pink Door (Post Alley, hidden unmarked door)"
+        },
+        {
+          "time": "10PM",
+          "activity": "The Barrel Thief (300+ whiskeys)"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "10AM",
+          "activity": "Brunch & coffee crawl (Storyville Coffee, Skillet Diner)"
+        },
+        {
+          "time": "12PM",
+          "activity": "Space Needle + MoPOP (Seattle Center)"
+        },
+        {
+          "time": "3PM",
+          "activity": "Ballard Brewery Crawl (Stoup → Reuben's → Fremont → Peddler)"
+        },
+        {
+          "time": "7PM",
+          "activity": "Canlis (the nice dinner, reservations required, jackets recommended)"
+        },
+        {
+          "time": "10PM",
+          "activity": "Capitol Hill nightlife (The Unicorn, Neumos, Pike/Pine bar crawl)"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "9:30AM",
+          "activity": "Recovery brunch (Portage Bay Cafe, General Porpoise)"
+        },
+        {
+          "time": "11AM",
+          "activity": "Rain City Cigar (final cigar, SoDo)"
+        },
+        {
+          "time": "1PM",
+          "activity": "Depart for SEA-Tac"
+        }
+      ]
+    }
+  },
+  {
+    "city": "St. Louis",
+    "airport": "STL",
+    "flights": {
+      "BOS": [
+        210,
+        487
+      ],
+      "CLE": [
+        160,
+        300
+      ],
+      "CLT": [
+        250,
+        400
+      ]
+    },
+    "airbnb": [
+      300,
+      1000
+    ],
+    "activities": [
+      {
+        "name": "Anheuser-Busch Brewery Tour",
+        "desc": "Historic brewery, Clydesdales, biergarten. Free tours",
+        "url": "https://www.budweisertours.com/"
+      },
+      {
+        "name": "Blood & Sand",
+        "desc": "Private club/steakhouse, tasting menu, cigar-friendly. Top 100 Restaurants 2025",
+        "url": "https://www.bloodandsand.com/"
+      },
+      {
+        "name": "The Capital Grille",
+        "desc": "Upscale steakhouse, dry-aged sirloin, Wagyu. Annual cigar smoker dinners",
+        "url": "https://www.capitalgrille.com/locations/mo/st-louis/st-louis/3401"
+      },
+      {
+        "name": "Morgan Street Brewery",
+        "desc": "STL's oldest microbrewery, Laclede's Landing",
+        "url": "https://www.morganstreetbrewery.com/"
+      },
+      {
+        "name": "Schlafly Tap Room",
+        "desc": "STL's largest locally owned brewery, 30+ taps",
+        "url": "https://www.schlafly.com/taproom/"
+      },
+      {
+        "name": "Enterprise Center / St. Louis Blues",
+        "desc": "NHL, check Nov home games",
+        "url": "https://www.nhl.com/blues/tickets"
+      },
+      {
+        "name": "Gateway Arch National Park",
+        "desc": "Tram ride 630ft to top, museum below",
+        "url": "https://www.nps.gov/jeff/index.htm"
+      },
+      {
+        "name": "Soulard Nightlife Bar Crawl",
+        "desc": "1860s Saloon, Molly's, Duke's, Soulard Blues Bar",
+        "url": "https://www.tripadvisor.com/Attractions-g44881-Activities-c20-Saint_Louis_Missouri.html"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Afternoon",
+          "activity": "Flights arrive STL, Uber to Soulard Airbnb (~20 min)"
+        },
+        {
+          "time": "3PM",
+          "activity": "Check in"
+        },
+        {
+          "time": "4PM",
+          "activity": "Anheuser-Busch Brewery Tour + Biergarten"
+        },
+        {
+          "time": "7:30PM",
+          "activity": "Schlafly Tap Room dinner"
+        },
+        {
+          "time": "9:30PM",
+          "activity": "Soulard bar crawl (1860s Saloon, Molly's, Duke's)"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "9AM",
+          "activity": "Soulard Farmers Market breakfast"
+        },
+        {
+          "time": "10:30AM",
+          "activity": "Gateway Arch tram ride + museum"
+        },
+        {
+          "time": "12PM",
+          "activity": "Lunch at Morgan Street Brewery"
+        },
+        {
+          "time": "1:30PM",
+          "activity": "Ballpark Village / City Museum"
+        },
+        {
+          "time": "6:30PM",
+          "activity": "Capital Grille dinner"
+        },
+        {
+          "time": "8:30PM",
+          "activity": "Blues game at Enterprise Center (if home) or Blood & Sand dinner"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "9:30AM",
+          "activity": "Brunch at Rooster (Soulard)"
+        },
+        {
+          "time": "10:30AM",
+          "activity": "Lafayette Square stroll"
+        },
+        {
+          "time": "12PM",
+          "activity": "Depart for STL"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Tampa",
+    "airport": "TPA",
+    "flights": {
+      "BOS": [
+        177,
+        272
+      ],
+      "CLE": [
+        87,
+        237
+      ],
+      "CLT": [
+        178,
+        295
+      ]
+    },
+    "airbnb": [
+      300,
+      1000
+    ],
+    "activities": [
+      {
+        "name": "Bern's Steak House",
+        "desc": "Tampa institution 70+ years, 500,000+ bottle wine list, dessert room",
+        "url": "https://bernssteakhouse.com"
+      },
+      {
+        "name": "Meat Market",
+        "desc": "Upscale steakhouse Hyde Park, DJ lounge, bottle service",
+        "url": "https://meatmarkettampa.com"
+      },
+      {
+        "name": "Cigar City Brewing",
+        "desc": "Tampa flagship brewery, Jai Alai IPA",
+        "url": "https://cigarcitybrewing.com"
+      },
+      {
+        "name": "J.C. Newman Cigar Company",
+        "desc": "America's oldest family-owned cigar company, Ybor City factory tours",
+        "url": "https://www.jcnewman.com"
+      },
+      {
+        "name": "King Corona Cigars & Bar",
+        "desc": "Ybor City cigar lounge on 7th Ave, outdoor smoking",
+        "url": "https://kingcoronacigars.com"
+      },
+      {
+        "name": "Amalie Arena / Tampa Bay Lightning",
+        "desc": "NHL home games, check Nov 7-8",
+        "url": "https://www.amaliearena.com"
+      },
+      {
+        "name": "TPC Tampa Bay",
+        "desc": "PGA Tour Champions course, $125-175 greens fees",
+        "url": "https://www.tpctampabay.com"
+      },
+      {
+        "name": "Seminole Hard Rock Hotel & Casino",
+        "desc": "Full casino, Council Oak Steaks",
+        "url": "https://www.seminolehardrocktampa.com"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Morning",
+          "activity": "Flights to TPA"
+        },
+        {
+          "time": "1:30PM",
+          "activity": "Check into Ybor City Airbnb"
+        },
+        {
+          "time": "2PM",
+          "activity": "Lunch at Columbia Restaurant (Ybor)"
+        },
+        {
+          "time": "3:30PM",
+          "activity": "J.C. Newman Cigar Factory Tour"
+        },
+        {
+          "time": "5PM",
+          "activity": "King Corona Cigars & Bar"
+        },
+        {
+          "time": "6:30PM",
+          "activity": "Bern's Steak House dinner (reserve weeks ahead)"
+        },
+        {
+          "time": "10PM",
+          "activity": "Ybor City nightlife (7th Ave bars)"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "8AM",
+          "activity": "La Segunda Central Bakery (Cuban toast & cafe con leche)"
+        },
+        {
+          "time": "9:30AM",
+          "activity": "Golf at TPC Tampa Bay ($125-175) or Rogers Park ($40-60)"
+        },
+        {
+          "time": "2PM",
+          "activity": "Lunch at Cigar City Brewing"
+        },
+        {
+          "time": "4PM",
+          "activity": "Tampa Riverwalk & Armature Works"
+        },
+        {
+          "time": "7PM",
+          "activity": "Meat Market dinner (Hyde Park)"
+        },
+        {
+          "time": "10PM",
+          "activity": "Hard Rock Casino or Channelside nightlife"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "9AM",
+          "activity": "Brunch at Oxford Exchange (Hyde Park)"
+        },
+        {
+          "time": "11AM",
+          "activity": "Hyde Park Village & Bayshore Blvd stroll"
+        },
+        {
+          "time": "12:30PM",
+          "activity": "Final cigar in Ybor + Cuban sandwich from La Segunda"
+        },
+        {
+          "time": "2PM",
+          "activity": "Depart for TPA"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Toronto",
+    "airport": "YYZ",
+    "flights": {
+      "BOS": [
+        231,
+        450
+      ],
+      "CLE": [
+        385,
+        814
+      ],
+      "CLT": [
+        325,
+        585
+      ]
+    },
+    "airbnb": [
+      360,
+      1300
+    ],
+    "activities": [
+      {
+        "name": "Hy's Steakhouse",
+        "desc": "Classic Toronto steakhouse, old-school",
+        "url": "https://www.hyssteakhouse.com"
+      },
+      {
+        "name": "Harbour 60",
+        "desc": "Waterfront steakhouse, premium",
+        "url": "https://www.harbour60.com"
+      },
+      {
+        "name": "Keg Mansion",
+        "desc": "Historic mansion steakhouse, Royal York",
+        "url": "https://www.kegsteakhouse.com"
+      },
+      {
+        "name": "Steam Whistle Brewing",
+        "desc": "Brewery at Roundhouse Park, near CN Tower",
+        "url": "https://www.steamwhistle.ca"
+      },
+      {
+        "name": "Bellwoods Brewery",
+        "desc": "Popular craft brewery",
+        "url": "https://www.bellwoodsbrewery.com"
+      },
+      {
+        "name": "CN Tower",
+        "desc": "Iconic 553m tower, observation deck, Edge Walk",
+        "url": "https://www.cntower.ca"
+      },
+      {
+        "name": "Scotiabank Arena",
+        "desc": "Toronto Maple Leafs (NHL) / Toronto Raptors (NBA). Check Nov home games",
+        "url": "https://www.scotiabankarena.com"
+      },
+      {
+        "name": "Casa Loma",
+        "desc": "Gothic Revival castle, tours",
+        "url": "https://www.casaloma.ca"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "Afternoon",
+          "activity": "Arrive YYZ, UP Express/Uber to Entertainment District Airbnb"
+        },
+        {
+          "time": "4PM",
+          "activity": "Steam Whistle Brewing (near CN Tower)"
+        },
+        {
+          "time": "7PM",
+          "activity": "Hy's Steakhouse dinner"
+        },
+        {
+          "time": "10PM",
+          "activity": "King West bar crawl"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "10AM",
+          "activity": "CN Tower (observation deck)"
+        },
+        {
+          "time": "12PM",
+          "activity": "Lunch at St. Lawrence Market"
+        },
+        {
+          "time": "2PM",
+          "activity": "Casa Loma castle tour"
+        },
+        {
+          "time": "4PM",
+          "activity": "Bellwoods Brewery"
+        },
+        {
+          "time": "7PM",
+          "activity": "Harbour 60 or Keg Mansion dinner"
+        },
+        {
+          "time": "10PM",
+          "activity": "Leafs/Raptors game at Scotiabank Arena (if home) or Entertainment District nightlife"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "10AM",
+          "activity": "Recovery brunch"
+        },
+        {
+          "time": "12PM",
+          "activity": "Check out, last drinks"
+        },
+        {
+          "time": "1PM",
+          "activity": "Head to YYZ (allow 2.5-3hrs for US pre-clearance)"
+        },
+        {
+          "time": "Afternoon",
+          "activity": "Flights home"
+        }
+      ]
+    }
+  },
+  {
+    "city": "Washington DC",
+    "airport": "DCA/IAD",
+    "flights": {
+      "BOS": [
+        117,
+        183
+      ],
+      "CLE": [
+        138,
+        251
+      ],
+      "CLT": [
+        181,
+        219
+      ]
+    },
+    "airbnb": [
+      400,
+      1000
+    ],
+    "activities": [
+      {
+        "name": "Bobby Van's Steakhouse",
+        "desc": "Classic NY-style steakhouse, 1 block from White House",
+        "url": "https://bobbyvans15thdc.com/"
+      },
+      {
+        "name": "Bazaar Meat by Jose Andres",
+        "desc": "Wood-fired whole-animal, Waldorf Astoria",
+        "url": "https://www.bazaarmeatdc.com/"
+      },
+      {
+        "name": "TG Cigar Lounge",
+        "desc": "DC's premier cigar lounge, Dupont Circle",
+        "url": "https://www.tgcigar.com/"
+      },
+      {
+        "name": "Bluejacket Brewery",
+        "desc": "Navy Yard, 25+ house brews, historic building",
+        "url": "https://www.bluejacketbrewery.com/"
+      },
+      {
+        "name": "DC Brau Brewing",
+        "desc": "DC's first production brewery since 1950s",
+        "url": "https://dcbrau.com/"
+      },
+      {
+        "name": "East Potomac Golf Course",
+        "desc": "Public 36-hole, Hains Point, $40-65",
+        "url": "https://www.golfdc.gov/courses/east-potomac/"
+      },
+      {
+        "name": "Washington Commanders vs LA Rams",
+        "desc": "NFL home game Sun Nov 8 1PM at Northwest Stadium",
+        "url": "https://www.commanders.com/tickets/"
+      },
+      {
+        "name": "Sports & Social",
+        "desc": "25ft LED wall, FanDuel betting, U Street",
+        "url": "https://www.sportsandsocial.com/"
+      }
+    ],
+    "itinerary": {
+      "friday": [
+        {
+          "time": "12-3PM",
+          "activity": "Flights arrive DCA, Metro to Shaw Airbnb (~15 min)"
+        },
+        {
+          "time": "4PM",
+          "activity": "D.C. United game at Audi Field (4PM kickoff)"
+        },
+        {
+          "time": "6PM",
+          "activity": "Bluejacket Brewery (Navy Yard, walk from Audi Field)"
+        },
+        {
+          "time": "7:30PM",
+          "activity": "Bobby Van's Steakhouse dinner (reserve 2+ weeks ahead)"
+        },
+        {
+          "time": "10PM",
+          "activity": "TG Cigar Lounge (Dupont Circle)"
+        },
+        {
+          "time": "11:30PM",
+          "activity": "U Street nightlife"
+        }
+      ],
+      "saturday": [
+        {
+          "time": "9AM",
+          "activity": "Breakfast (Busboys and Poets, Shaw)"
+        },
+        {
+          "time": "10AM",
+          "activity": "East Potomac Golf (18 holes, $40-65)"
+        },
+        {
+          "time": "1PM",
+          "activity": "Lunch at The Wharf"
+        },
+        {
+          "time": "2:30PM",
+          "activity": "Monuments at Night Tour (afternoon/sunset version) or Smithsonian"
+        },
+        {
+          "time": "6:30PM",
+          "activity": "Bazaar Meat by Jose Andres dinner (Waldorf Astoria, reserve ahead)"
+        },
+        {
+          "time": "9:30PM",
+          "activity": "Sports & Social (25ft LED wall, betting)"
+        },
+        {
+          "time": "11PM",
+          "activity": "Wharf/U Street bar crawl"
+        }
+      ],
+      "sunday": [
+        {
+          "time": "8AM",
+          "activity": "Brunch (Founding Farmers or Ambar Capitol Hill)"
+        },
+        {
+          "time": "10AM",
+          "activity": "Metro to Northwest Stadium (Silver Line to Morgan Blvd)"
+        },
+        {
+          "time": "11AM",
+          "activity": "Commanders tailgate"
+        },
+        {
+          "time": "1PM",
+          "activity": "Commanders vs LA Rams NFL game"
+        },
+        {
+          "time": "5PM",
+          "activity": "Metro back, pack up"
+        },
+        {
+          "time": "6PM",
+          "activity": "Final round at DC Brau"
+        },
+        {
+          "time": "8PM",
+          "activity": "Flights depart DCA"
+        }
+      ]
+    }
+  }
+];
+
+function esc(s) {
+  const div = document.createElement('div');
+  div.textContent = s || '';
+  return div.innerHTML;
+}
+
+function init() {
+  const tabBar = document.getElementById('tabBar');
+  CITIES.forEach(function(city, idx) {
+    var tab = document.createElement('div');
+    tab.className = 'tab' + (idx === 0 ? ' active' : '');
+    tab.textContent = city.city;
+    tab.onclick = function() { selectCity(idx); };
+    tabBar.appendChild(tab);
+  });
+  selectCity(0);
+}
+
+function selectCity(idx) {
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(t, i) {
+    t.classList.toggle('active', i === idx);
+  });
+  var activeTab = tabs[idx];
+  if (activeTab) {
+    activeTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  }
+  renderCity(CITIES[idx]);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderCity(city) {
+  var el = document.getElementById('cityContent');
+  el.innerHTML = '';
+  var wrapper = document.createElement('div');
+  wrapper.className = 'city-content';
+
+  var header = document.createElement('div');
+  header.className = 'city-header';
+  var h2 = document.createElement('h2');
+  h2.textContent = city.city;
+  header.appendChild(h2);
+  if (city.airport) {
+    var badge = document.createElement('span');
+    badge.className = 'airport-badge';
+    badge.textContent = city.airport;
+    header.appendChild(badge);
+  }
+  wrapper.appendChild(header);
+  wrapper.appendChild(renderFlights(city));
+  wrapper.appendChild(renderAirbnb(city));
+  wrapper.appendChild(renderActivities(city));
+  wrapper.appendChild(renderItinerary(city));
+  el.appendChild(wrapper);
+}
+
+function renderFlights(city) {
+  var section = document.createElement('div');
+  section.className = 'section';
+  var html = '<div class="section-title flights"><span class="icon">✈</span> Flight Costs</div>';
+  html += '<table class="flight-table"><thead><tr><th>Route</th><th>Low End</th><th>High End</th><th>Range</th></tr></thead><tbody>';
+  var routes = ['BOS', 'CLE', 'CLT'];
+  var dest = city.airport || city.city;
+  routes.forEach(function(route) {
+    var f = city.flights[route];
+    if (f[0] !== null && f[1] !== null) {
+      html += '<tr><td class="flight-route">' + esc(route + ' → ' + dest) + '</td>';
+      html += '<td class="flight-price-low">$' + f[0] + '</td>';
+      html += '<td class="flight-price-high">$' + f[1] + '</td>';
+      html += '<td><span class="flight-range-bar"></span></td></tr>';
+    }
+  });
+  html += '</tbody></table>';
+  section.innerHTML = html;
+  return section;
+}
+
+function renderAirbnb(city) {
+  var section = document.createElement('div');
+  section.className = 'section';
+  var low = city.airbnb[0];
+  var high = city.airbnb[1];
+  var perNightLow = low !== null ? Math.round(low / 2) : null;
+  var perNightHigh = high !== null ? Math.round(high / 2) : null;
+  var html = '<div class="section-title airbnb"><span class="icon">🏠</span> Airbnb Cost</div>';
+  html += '<div class="airbnb-box">';
+  html += '<div><div class="airbnb-range">$' + low + ' – $' + high + '</div>';
+  html += '<div class="airbnb-label">Total for 2 nights · 4 guests</div></div>';
+  html += '<div class="airbnb-per-night">≈ $' + perNightLow + ' – $' + perNightHigh + ' / night</div>';
+  html += '</div>';
+  section.innerHTML = html;
+  return section;
+}
+
+function renderActivities(city) {
+  var section = document.createElement('div');
+  section.className = 'section';
+  var html = '<div class="section-title activities"><span class="icon">★</span> Activities</div>';
+  html += '<div class="activities-grid">';
+  city.activities.forEach(function(a, i) {
+    html += '<div class="activity-card">';
+    html += '<span class="activity-number">' + (i + 1) + '</span>';
+    html += '<h4>' + esc(a.name) + '</h4>';
+    html += '<p>' + esc(a.desc) + '</p>';
+    if (a.url) {
+      html += '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(a.url) + '</a>';
+    }
+    html += '</div>';
+  });
+  html += '</div>';
+  section.innerHTML = html;
+  return section;
+}
+
+function renderItinerary(city) {
+  var section = document.createElement('div');
+  section.className = 'section';
+  var days = [
+    { key: 'friday', label: 'Friday', cls: 'friday' },
+    { key: 'saturday', label: 'Saturday', cls: 'saturday' },
+    { key: 'sunday', label: 'Sunday', cls: 'sunday' }
+  ];
+  var html = '<div class="section-title itinerary"><span class="icon">📅</span> Itinerary</div>';
+  html += '<div class="itinerary-days">';
+  days.forEach(function(day) {
+    var items = city.itinerary[day.key];
+    html += '<div class="day-column ' + day.cls + '">';
+    html += '<div class="day-title"><span class="day-dot"></span>' + day.label + '</div>';
+    items.forEach(function(item) {
+      html += '<div class="timeline-item">';
+      if (item.time) {
+        html += '<div class="timeline-time">' + esc(item.time) + '</div>';
+      } else {
+        html += '<div class="timeline-time">—</div>';
+      }
+      html += '<div class="timeline-activity">' + esc(item.activity) + '</div>';
+      html += '</div>';
+    });
+    html += '</div>';
+  });
+  html += '</div>';
+  section.innerHTML = html;
+  return section;
+}
+
+init();
+</script>
+</body>
+</html>
